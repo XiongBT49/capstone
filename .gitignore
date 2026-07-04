@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+.venv/
+.uv_cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+result/run_*/
+!result/run_20260610_071707_646777/
+!result/run_20260610_071707_646777/**

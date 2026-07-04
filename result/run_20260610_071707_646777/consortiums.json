@@ -1,0 +1,36 @@
+[
+  {
+    "consortium_id": "consortium_contractor_package_001",
+    "consortium_name": "Harbour-BuildCore JV",
+    "package_id": "contractor_package",
+    "lead_company_id": "contractor_003",
+    "member_company_ids": [
+      "contractor_003",
+      "contractor_001"
+    ],
+    "formation_reason": "Harbour Civil lacks MEP coordination and finishing capability essential for the contractor package. BuildCore has strong MEP and live-traffic experience, while Harbour provides structural and civil expertise. Both companies have agreed to a clear role split and joint risk management, making the consortium credible.",
+    "role_split": {
+      "contractor_003": "Lead site preparation, structural works, public access coordination, and quality documentation",
+      "contractor_001": "Lead MEP coordination, utilities, testing, delivery management, safety oversight, and owner interface"
+    },
+    "agreement_summary": "Harbour Civil leads structural and civil scope; BuildCore leads MEP, utilities, and testing. Both share quality documentation and safety oversight. Joint risk register and liability split for interface delays to be finalized.",
+    "status": "formed"
+  },
+  {
+    "consortium_id": "consortium_supervision_package_001",
+    "consortium_name": "Pacific-GreenCheck Supervision Alliance",
+    "package_id": "supervision_package",
+    "lead_company_id": "supervisor_002",
+    "member_company_ids": [
+      "supervisor_002",
+      "supervisor_003"
+    ],
+    "formation_reason": "Pacific Quality Assurance Ltd. lacks BIM review capability, a key requirement for the supervision package. GreenCheck Supervision Services Ltd. can provide a dedicated BIM specialist and cover BIM oversight, sample handling, and interface observation. In return, Pacific leads site monitoring, quality review, safety tracking, and owner escalation. This split addresses Pacific's weakness and GreenCheck's limited conventional oversight, creating a credible joint bid with shared accountability.",
+    "role_split": {
+      "supervisor_002": "Lead site monitoring, quality review, safety expectation tracking, owner escalation, and reporting discipline; joint accountability for sample handling and interface observation.",
+      "supervisor_003": "Lead BIM oversight, sample handling, interface observation, sustainability monitoring, and environmental compliance reporting; joint accountability for reporting discipline and owner escalation on green targets."
+    },
+    "agreement_summary": "Pacific Quality Assurance and GreenCheck Supervision Services form a consortium for the Supervision Package. Pacific covers core site monitoring, quality review, safety tracking, and owner escalation. GreenCheck provides BIM specialist, sample handling, interface observation, and sustainability monitoring. Both share joint accountability for reporting discipline and owner escalation. GreenCheck commits to written confirmation of BIM capability and adherence to Pacific's reporting standards.",
+    "status": "formed"
+  }
+]

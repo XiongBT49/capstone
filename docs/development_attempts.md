@@ -1,0 +1,75 @@
+# Development Attempts
+
+- Correct: participation agents need company and package details in their own discussion context; otherwise consortium reasoning is delayed until management and tends to disappear.
+- Correct: tender process log payloads must be saved as snapshots, because reconsideration mutates participation decisions later.
+- Correct: mock agent messages also need internal/external wording separation, otherwise mock output can hide or create prompt-isolation regressions.
+- Correct: bid opening needs owner-agent observations saved as discussion history, otherwise opening records do not participate in the agent reasoning chain.
+- Correct: execution MVP placeholder should still provide structured award-to-execution handoff inputs instead of a bare status field.
+- Correct: company-pool generation must require globally unique fictional company names, otherwise later package roles can become identity-confused.
+- Correct: roster generation must be framed as a compact prototype roster, otherwise the LLM may expand one company into a full organization chart.
+- Correct: consortium negotiation needs per-company prior-decision context, otherwise solo bidders can be pulled into a joint-bid frame just by attending the discussion.
+- Correct: failed-consortium reconsideration for designers must distinguish managed subconsultants from a facade over unmanaged specialists.
+- Correct: consortium chair prompts must state that formed status is only valid for the named lead; otherwise the LLM may create a partner-only consortium.
+- Correct: owner member prompts must require enough outward explanation for colleagues to challenge the award logic; otherwise award-stage messages can become short conclusions with reasoning hidden in thoughts.
+- Correct: result inspection should not treat real business vocabulary such as import procedures as code leakage; detect code-like import statements by line shape instead.
+- Correct: consortium negotiation and final chair prompts must treat same-role companies as competitors first; otherwise three design bidders can talk themselves into a package-wide alliance.
+- Correct: the consortium chair must verify claimed responsibility splits against company profiles, not just negotiation enthusiasm.
+- Correct: every bid_with_consortium lead needs its own formation outcome; skipping duplicate candidate groups hides failed leads from reconsideration.
+- Correct: real LLM smoke validation with concurrency 3 preserved package competition after consortium tuning; every package had two bids and result inspection passed.
+- Correct: consortium formation is a core intermediate artifact and should be written to `consortiums.json`, not only embedded in later bid documents.
+- Correct: shared agent-communication prompts must not contradict role prompts; markdown-in-JSON is allowed only when the role prompt does not require plain colleague prose.
+- Correct: designer member and management prompts can distinguish managed subconsultants from true shared-accountability consortium partners in real LLM debug cases.
+- Correct: workflow orchestration should stay backed by LangGraph `StateGraph`; add a regression test so it does not silently become a plain sequential script.
+- Correct: designer participation now has paired real-LLM debug cases for accountable design lead with subconsultants versus true shared-liability consortium.
+- Correct: targeted designer management cases are not enough if company-pool profiles make every designer look consortium-dependent; profile generation must create at least two solo-capable design competitors.
+- Correct: owner evaluation and award prompts should avoid unsafe percentage price-gap wording; concrete MOP amounts make simulated owner reasoning more credible.
+- Correct: agent `thoughts` should be saved in discussion history but later prompts should pass only public content, recommendation, and decision impact.
+- Correct: roster generation should create and persist a distinct `personal_profile` for each member; otherwise agents differ by title but not by behavior.
+- Correct: evaluation report prompts must receive the current local owner evaluation discussion before it is imported into global state.
+- Correct: bid document prompts must receive the current local drafting discussion before it is imported into global state.
+- Correct: `final_report.md` should include package-level bids, discussion counts, evaluation recommendation, and award traceability, not only award reasons.
+- Correct: `final_report.md` should summarize participation decisions beside submitted bids, otherwise missing bidders look unexplained.
+- Correct: bid document prompts need commercial coherence pressure from scope, capacity, risk, and consortium responsibility; otherwise LLM may produce partial-scope contractor quotations.
+- Correct: owner evaluation prompts need price-realism reasoning, so low prices are judged against scope coverage, staffing, risk allowance, and claim exposure rather than accepted or rejected mechanically.
+- Correct: owner award prompts must preserve unresolved clarification status; if evaluation says identical prices or breakdowns still need verification, final award text should make that a condition instead of claiming it was already resolved.
+- Correct: bid document prompts need commercial position consistency; a bidder should not call a quotation fixed while also relying on an uncapped material or commodity adjustment clause.
+- Correct: bid document prompts need bidder-specific pricing anchors; otherwise independent companies can mirror neat package benchmark prices and make every evaluation look like collusion.
+- Correct: consortium membership must not overlap across live bidder entities; otherwise one company can appear in two bids and bid filtering may erase a lead consortium's submission.
+- Correct: owner award prompts must explicitly forbid parenthesized numbering like `(1)` and `(2)`; "plain prose" alone is not enough when several clarifications are needed.
+- Correct: bidder-specific pricing needs result-level inspection by package, because a single focused prompt can pass while two full-run competitors still converge on identical neat quotations.
+- Correct: design bid-document prompts need professional-service pricing anchors; otherwise LLM may either reuse the same neat design fee or drift into construction-package magnitudes.
+- Wrong: merely saying not to use neat design-service anchors is too weak; the model can still round every line item until the subtotal becomes the same anchor.
+- Correct: design-service pricing prompts should ask for granular fee build-up where component amounts add to the JSON quotation, so the number comes from bidder-specific cost structure.
+- Correct: for bid documents, putting `quotation_breakdown` before `quotation` changes generation order and helps the LLM copy the subtotal instead of anchoring the total first.
+- Wrong: asking for exact subtotal matching is still too weak if the model adds a final rounding or risk adjustment outside the listed breakdown items.
+- Wrong: assembling final quotation from the agent-authored breakdown total can hide a stale total inside `submission_summary`; bid documents should fail fast when `quotation` and breakdown disagree.
+- Correct: bid-document prompts should keep breakdowns compact and make the agent recalculate one subtotal for both `quotation` and summary, because long ledgers create near-miss arithmetic errors.
+- Correct: owner member prompts need to keep unresolved confirmations as active risk notes instead of saying evaluation cannot continue or proposing fallback awards during discussion.
+- Correct: owner member prompts need one decisive colleague request per turn, otherwise real LLM outputs drift into long multi-check mini memos.
+- Correct: "one specific response" is still ambiguous for owner agents; define it as one deliverable or one confirmation to avoid bundled clarification requests.
+- Correct: linked award risks still make owner agents bundle requests; tell them to pick the primary risk and leave secondary risks for later turns.
+- Correct: owner agents may treat one written statement as permission to bundle multiple confirmations; give a concrete anti-example in the prompt.
+- Correct: bid-document discussion context must state the already-decided bidder structure, otherwise members may reopen bid-alone versus consortium decisions while drafting the submission.
+- Correct: shared agent communication needs one concrete response request per turn, otherwise real LLM member messages drift into multi-function mini memos.
+- Correct: owner price-language inspectors must catch any percentage price comparison such as `25% price gap`, not only fixed examples like `100% lower`.
+- Correct: owner member prompts also need the percentage price-comparison ban, because opening/evaluation discussion can seed later evaluation reports with phrases such as `3% cheaper`.
+- Correct: owner evaluation output contracts should reject copied bid identity keys such as `bidder_type` or `bid_type`; bidder identity can be discussed in assessment text without becoming extra JSON fields.
+- Correct: owner price-language inspectors should also reject exact multiplier comparisons such as `2.7 times`, because they recreate arithmetic scoring language even without percentages.
+- Correct: supplier price-adjustment bid documents can pass real LLM validation when the prompt frames volatility as capped or indexed commercial risk instead of mixing a fixed price with open-ended adjustment.
+- Correct: subcontracted contractor JV bid documents can pass real LLM validation when the prompt pressures the quotation to include member role split, specialist subcontract cost, duplicated coordination, bonding, and shared-liability contingency.
+- Correct: real LLM smoke can pass all result inspectors while still revealing weak competition in one package; package-level bid counts are a useful qualitative check beyond pass/fail validation.
+- Correct: failed-consortium reconsideration should not require a new procurement-confirmation stage that the prototype does not simulate; management can proceed with solo bids using explicit subcontractor assumptions and risk boundaries when the company can still control delivery.
+- Correct: smoke profile must mark the truncated active final discussion round as `summary`; using the full-round list made smoke outputs mislabel actual final messages as ordinary opinions.
+- Correct: owner requirement-refinement discussions need the rough project idea in the member context; otherwise owner agents discuss package strategy before seeing the simulated owner intent.
+- Correct: owner price-language controls must reject approximate ratio wording such as `about half` and `about twice`, not only percentages and exact multipliers.
+- Correct: real LLM smoke run `result/run_20260610_040420_810158` completed with 270 discussion messages, 9 bids, and 4 package awards under concurrency 3.
+- Correct: approximate ratio inspectors should not cross sentence boundaries; process wording like `flagged twice now` is not price-comparison language.
+- Correct: supervision JV bid prompts must preserve the owner-stated service duration; lean pricing should come from staffing depth and reporting split, not from shortening required supervision months.
+- Correct: supplier company-pool generation needs at least two solo-capable supplier competitors; otherwise the supplier package can pass inspectors while collapsing to a single bid after failed consortium attempts.
+- Correct: contractor company-pool generation also needs at least two solo-capable prime-contractor competitors; otherwise failed-consortium reconsideration may inherit profiles that already imply withdrawal.
+- Correct: supervision bid prompts must not let bidders invent different service month counts when the owner only says full project duration; price differences should come from staffing depth and coverage model.
+- Wrong: saying "do not invent a month count" can still produce hidden assumptions such as `estimated 18-month duration` inside `quotation_breakdown.basis`.
+- Correct: supervision no-month prompts need positive basis phrases like project-duration resident staffing allowance and explicit bans on hidden service-month assumptions or free extension months.
+- Correct: real LLM smoke `result/run_20260610_055451_675288` passed pricing and award inspectors after supervision duration tuning, with two supervision bids and no shortened service-period pricing issue.
+- Correct: owner award-stage member prompts need a higher content floor and explicit anti-bare-action wording; otherwise a message can ask to confirm non-compliance without enough visible reasoning for other agents to respond.
+- Correct: final simulated award wording should avoid `subject to` or `conditional on`; unresolved items belong as pre-contract clarification focus so the award result remains final.

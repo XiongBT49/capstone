@@ -1,0 +1,236 @@
+[
+  {
+    "package_id": "design_package",
+    "evaluators": [
+      "owner_001_01_isabel_chen",
+      "owner_001_02_miguel_santos",
+      "owner_001_03_lina_wu",
+      "owner_001_04_ravi_patel",
+      "owner_001_05_sophie_lam",
+      "owner_001_06_carlos_mendez"
+    ],
+    "bid_evaluations": [
+      {
+        "bid_id": "bid_design_package_001",
+        "bidder_id": "designer_001",
+        "bidder_name": "Harbour Axis Design Ltd.",
+        "technical_view": "Strong integrated in-house team covering all required disciplines with specialist subconsultants for sustainability and transport interface, ensuring reliable coordination and BIM governance.",
+        "cost_view": "MOP 3,000,000 is the highest bid but includes a 10% schedule buffer and comprehensive risk allowance, making it credible for the full scope and owner review gates.",
+        "owner_control_view": "Clear acceptance of 30-60-90% BIM review gates with structured submissions, 10-working-day comment response, and change order process, demonstrating strong alignment with owner controls.",
+        "strengths": [
+          "Integrated in-house team with 80% senior staff allocation ensures delivery reliability.",
+          "10% schedule buffer and detailed risk response address scope change and subconsultant risks.",
+          "Proven track record in owner review submissions and BIM governance."
+        ],
+        "concerns": [
+          "Highest price may be considered expensive compared to other bids.",
+          "Subconsultant commitment letters not explicitly mentioned in submission."
+        ]
+      },
+      {
+        "bid_id": "bid_design_package_002",
+        "bidder_id": "designer_002",
+        "bidder_name": "Civic Form Architects Ltd.",
+        "technical_view": "Efficient design workflow with subconsultants for structural, BIM, and sustainability, but missing signed commitment letters from subconsultants raises delivery assurance concerns.",
+        "cost_view": "MOP 1,000,000 is significantly lower than designer_001 but includes contingency and overhead; however, lack of subconsultant commitment letters may indicate price risk.",
+        "owner_control_view": "Accepts owner review gates and change-order process, but missing subconsultant commitment letters weakens confidence in subconsultant accountability.",
+        "strengths": [
+          "Single-point accountability with efficient in-house team and fixed-price subconsultant quotes.",
+          "Strong MEP coordination capability and past experience with transport node renovation."
+        ],
+        "concerns": [
+          "No signed commitment letters from subconsultants, risking delivery assurance.",
+          "Contingency at only 5% of subconsultant costs may be insufficient for scope changes."
+        ]
+      },
+      {
+        "bid_id": "bid_design_package_003",
+        "bidder_id": "designer_003",
+        "bidder_name": "Nexus Studio Planning Ltd.",
+        "technical_view": "Competent team with strong subconsultants (Buro Happold, Arup) and signed commitment letters, but limited in-house staffing and 40-week schedule raise concerns about meeting owner review gate quality.",
+        "cost_view": "MOP 700,000 is the lowest bid, but limited in-house staffing and tight schedule may signal missing scope or unrealistic risk allowance, making price credibility questionable.",
+        "owner_control_view": "Accepts milestone payments tied to BIM review gates and provides risk register updates, but schedule and resource constraints may hinder timely and quality submissions.",
+        "strengths": [
+          "Signed commitment letters from Buro Happold and Arup ensure subconsultant accountability.",
+          "Clear interface management plan with weekly coordination meetings and shared BIM model."
+        ],
+        "concerns": [
+          "Limited in-house staffing (design director 8 weeks, senior architect 16 weeks) may not sustain quality through all review gates.",
+          "40-week schedule is aggressive and may not accommodate owner review periods and rework.",
+          "Low price may indicate insufficient contingency or scope coverage for BIM and sustainability requirements."
+        ]
+      }
+    ],
+    "comparison_summary": "Harbour Axis Design Ltd. offers the highest delivery confidence with integrated in-house teams and robust risk buffers, but at MOP 3,000,000 it is the most expensive. Nexus Studio Planning Ltd. provides the lowest price at MOP 700,000 with strong subconsultant commitments, but limited staffing and schedule raise quality risks. Civic Form Architects Ltd. offers a moderate price of MOP 1,000,000 but lacks subconsultant commitment letters, weakening delivery assurance.",
+    "recommended_winner": "designer_001",
+    "owner_review_notes": "Given the owner's need for reliable BIM review gates and sustainability certification, Harbour Axis Design Ltd. provides the best capability fit despite the higher price. Recommend negotiating price or scope adjustments to improve cost reasonableness, or consider retendering with clarified BIM and sustainability requirements to enable fairer comparison."
+  },
+  {
+    "package_id": "supplier_package",
+    "evaluators": [
+      "owner_001_01_isabel_chen",
+      "owner_001_02_miguel_santos",
+      "owner_001_03_lina_wu",
+      "owner_001_04_ravi_patel",
+      "owner_001_05_sophie_lam",
+      "owner_001_06_carlos_mendez"
+    ],
+    "bid_evaluations": [
+      {
+        "bid_id": "bid_supplier_package_001",
+        "bidder_id": "supplier_001",
+        "bidder_name": "Civic Systems Supply Ltd.",
+        "technical_view": "Strong product catalogue coverage with standard and custom items, clear lead times, and dedicated account management for coordination.",
+        "cost_view": "Price of MOP 2,610,000 is credible with a price escalation contingency for raw materials, indicating realistic risk allowance.",
+        "owner_control_view": "Owner control response includes quality documentation per requirements, warranty, and interface information, but lacks detail on BIM or sustainability documentation standards.",
+        "strengths": [
+          "Broad product catalogue covers most items with clear lead times.",
+          "Price escalation contingency shows realistic risk management.",
+          "Dedicated account management ensures coordination with contractor."
+        ],
+        "concerns": [
+          "No explicit mention of BIM documentation or sustainability certification targets.",
+          "Custom-order items have 4-6 week lead time, potential schedule risk if not aligned with contractor."
+        ]
+      },
+      {
+        "bid_id": "bid_supplier_package_002",
+        "bidder_id": "supplier_002",
+        "bidder_name": "Pacific Metro Supply Ltd.",
+        "technical_view": "Standard product lines cover majority of items, with centralized logistics hub and comprehensive quality documentation including factory inspections.",
+        "cost_view": "Price of MOP 2,650,000 is highest, with MOP 250,000 for custom items subject to engineering confirmation, introducing price uncertainty.",
+        "owner_control_view": "Owner control response includes milestone payments tied to delivery and documentation, monthly progress reports, and acceptance of fixed price, but custom items pricing basis is unclear.",
+        "strengths": [
+          "Centralized logistics hub and regional service coverage enhance delivery reliability.",
+          "Comprehensive quality documentation plan with factory inspections and traceability."
+        ],
+        "concerns": [
+          "Custom items allowance subject to engineering confirmation may lead to change orders.",
+          "Highest price with less clarity on price certainty for custom portion."
+        ]
+      },
+      {
+        "bid_id": "bid_supplier_package_003",
+        "bidder_id": "supplier_003",
+        "bidder_name": "GreenTech Supply Solutions Ltd.",
+        "technical_view": "Niche sustainable product expertise with green-certified equipment, but relies on subcontractors for conventional supply, introducing interface and quality control risk.",
+        "cost_view": "Lowest price of MOP 2,000,000 is attractive but raises concerns about subcontractor performance and sustainable product availability; contingency is only 2.5%.",
+        "owner_control_view": "Owner control response includes sustainability documentation and interface information, but subcontractor management plan lacks detail on BIM documentation compliance and performance bonds.",
+        "strengths": [
+          "Lowest price offers cost savings for the owner.",
+          "Strong sustainability focus aligns with owner's sustainability targets."
+        ],
+        "concerns": [
+          "Subcontractor reliance for conventional supply increases interface and quality risk.",
+          "Low contingency and no price escalation clause may lead to claims if market conditions change.",
+          "Lack of evidence on subcontractor pre-qualification and sustainable product certification timelines."
+        ]
+      }
+    ],
+    "comparison_summary": "Civic Systems offers the best balance of capability fit, price credibility, and risk management, with a comprehensive product catalogue and realistic escalation contingency. Pacific Metro has the highest price with uncertain custom items pricing, while GreenTech's low price is offset by subcontracting and sustainability documentation risks.",
+    "recommended_winner": "supplier_001",
+    "owner_review_notes": "Recommend awarding to Civic Systems Supply Ltd. as the most reliable bidder. Request GreenTech to provide subcontractor pre-qualification evidence and sustainable product certification timelines if considering negotiation, but Civic Systems' bid meets owner needs without additional risk."
+  },
+  {
+    "package_id": "contractor_package",
+    "evaluators": [
+      "owner_001_01_isabel_chen",
+      "owner_001_02_miguel_santos",
+      "owner_001_03_lina_wu",
+      "owner_001_04_ravi_patel",
+      "owner_001_05_sophie_lam",
+      "owner_001_06_carlos_mendez"
+    ],
+    "bid_evaluations": [
+      {
+        "bid_id": "bid_contractor_package_001",
+        "bidder_id": "contractor_002",
+        "bidder_name": "Precision Build Contractors Ltd.",
+        "technical_view": "Proposes solo delivery with dedicated BIM coordinator and traffic interface planner, directly addressing BIM governance and live-traffic coordination needs.",
+        "cost_view": "MOP 4,100,000 is significantly lower than the other bid, but the breakdown includes a modest contingency of MOP 200,000 and specialist hires, raising concerns about cost realism for the full scope.",
+        "owner_control_view": "Accepts fixed-price milestone payments and owner review gates, with documentation schedule aligned to gate submissions, but lacks explicit contractual commitment to BIM review gates at 30%, 60%, and 90% design completion.",
+        "strengths": [
+          "Dedicated BIM coordinator and traffic interface planner roles included.",
+          "Clear documentation schedule aligned with owner review gates.",
+          "Efficient subcontractor management and quality documentation discipline."
+        ],
+        "concerns": [
+          "Low price may indicate insufficient contingency or scope coverage.",
+          "No explicit commitment to BIM review gates as owner-controlled milestones.",
+          "Solo delivery may lack redundancy for interface risks."
+        ]
+      },
+      {
+        "bid_id": "bid_contractor_package_002",
+        "bidder_id": "consortium_contractor_package_001",
+        "bidder_name": "Harbour-BuildCore JV",
+        "technical_view": "Consortium combines Harbour Civil's structural expertise with BuildCore's MEP capability, with clear role split and joint risk management for interface coordination.",
+        "cost_view": "MOP 6,900,000 is higher, with detailed breakdown including MOP 300,000 contingency for interface delays and MOP 200,000 for bonding/insurance, suggesting a more realistic cost basis.",
+        "owner_control_view": "Accepts fixed-price milestone payments and owner review gates, with monthly progress reports and quality documentation, but does not mention BIM or sustainability roles or compliance with BIM gates.",
+        "strengths": [
+          "Complementary consortium strengths covering civil and MEP scopes.",
+          "Joint risk register and clear liability split for interface delays.",
+          "Higher contingency and bonding/insurance indicate financial robustness."
+        ],
+        "concerns": [
+          "No mention of BIM coordinator or sustainability roles.",
+          "Higher price may reflect inefficiencies in consortium overhead.",
+          "Schedule of 18 months is longer than Precision Build's 14 months."
+        ]
+      }
+    ],
+    "comparison_summary": "Precision Build offers a lower price and includes BIM coordination capability, but the price may be too lean to deliver the full scope and owner controls. Harbour-BuildCore JV provides a more robust cost basis and consortium strength but lacks BIM-specific roles and has a longer schedule.",
+    "recommended_winner": "contractor_002",
+    "owner_review_notes": "The owner has not formally defined BIM Level of Detail or sustainability targets in tender documents, making it difficult to enforce compliance. Recommend clarifying these requirements and obtaining written confirmation from Precision Build on BIM gate acceptance before award."
+  },
+  {
+    "package_id": "supervision_package",
+    "evaluators": [
+      "owner_001_01_isabel_chen",
+      "owner_001_02_miguel_santos",
+      "owner_001_03_lina_wu",
+      "owner_001_04_ravi_patel",
+      "owner_001_05_sophie_lam",
+      "owner_001_06_carlos_mendez"
+    ],
+    "bid_evaluations": [
+      {
+        "bid_id": "bid_supervision_package_001",
+        "bidder_id": "supervisor_001",
+        "bidder_name": "Integrity Site Monitoring Ltd.",
+        "technical_view": "Proposes a lean three-person team covering core supervision but lacks BIM and sustainability specialist capability required for owner's BIM review gates and sustainability checkpoints.",
+        "cost_view": "Price of MOP 750,000 is significantly lower than the other bid, but the low contingency and lean staffing raise concerns about scope coverage and potential claims for additional work.",
+        "owner_control_view": "Accepts fixed price with milestone payments, but does not address BIM oversight or sustainability monitoring, which are key owner control requirements from earlier discussions.",
+        "strengths": [
+          "Clear and simple team structure with direct owner escalation chain.",
+          "Proactive owner escalation and measurable quality targets proposed."
+        ],
+        "concerns": [
+          "No evidence of BIM capability or plan to subcontract BIM oversight.",
+          "Lean team may lack capacity for comprehensive interface observation and sustainability monitoring.",
+          "Low price may indicate insufficient risk allowance or missing scope."
+        ]
+      },
+      {
+        "bid_id": "bid_supervision_package_002",
+        "bidder_id": "consortium_supervision_package_001",
+        "bidder_name": "Pacific-GreenCheck Supervision Alliance",
+        "technical_view": "Combines core supervision with dedicated BIM and sustainability specialists, directly addressing owner's BIM review gates and sustainability checkpoints.",
+        "cost_view": "Price of MOP 3,185,000 is higher but includes specialist services and contingency that align with the required scope and owner control expectations.",
+        "owner_control_view": "Accepts fixed price with milestone payments and demonstrates clear understanding of owner's BIM and sustainability requirements through dedicated roles.",
+        "strengths": [
+          "Dedicated BIM and sustainability specialists meet owner's technical requirements.",
+          "Clear consortium structure with single point of contact and joint accountability.",
+          "Comprehensive risk response including BIM integration and coordination delays."
+        ],
+        "concerns": [
+          "Higher price may be a concern for budget-constrained projects.",
+          "Consortium coordination adds overhead and potential interface complexity."
+        ]
+      }
+    ],
+    "comparison_summary": "Integrity Site Monitoring Ltd. offers a much lower price but lacks BIM and sustainability capability essential for the owner's review gates, while Pacific-GreenCheck Supervision Alliance provides a comprehensive team with specialist services that directly address owner requirements at a higher but credible price.",
+    "recommended_winner": "consortium_supervision_package_001",
+    "owner_review_notes": "Given the owner's earlier decision to enforce BIM review gates and sustainability checkpoints, Integrity's bid does not demonstrate compliance with these mandatory requirements. Pacific-GreenCheck's bid is the only one that fully addresses the owner control expectations, despite its higher cost. Recommend accepting Pacific-GreenCheck Supervision Alliance as the best available bidder."
+  }
+]

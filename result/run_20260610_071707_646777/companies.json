@@ -1,0 +1,454 @@
+[
+  {
+    "company_id": "owner_001",
+    "company_name": "Macau Transport Development Corp.",
+    "company_role": "owner",
+    "profile": "A public-service oriented enterprise responsible for developing and operating transport interchanges in Macau. Manages project definition, procurement, and oversight across design, supply, construction, and supervision packages.",
+    "strengths": [
+      "Strong local regulatory knowledge",
+      "Experienced project management team",
+      "Clear sustainability and BIM governance targets"
+    ],
+    "weaknesses": [
+      "Limited in-house technical design capacity",
+      "Bureaucratic decision-making processes",
+      "Budget sensitivity to market fluctuations"
+    ],
+    "qualifications": [
+      "Project governance capability",
+      "Package management capability",
+      "Owner review submission capability",
+      "Stakeholder coordination capability"
+    ],
+    "past_project_experience": [
+      "Macau urban transport hub simulation project",
+      "Compact public facility renovation simulation project"
+    ],
+    "capacity": "Medium - can manage multiple packages concurrently with external support",
+    "risk_signals": [
+      "Potential schedule delays due to approval layers",
+      "Cost overrun risk if market prices rise"
+    ],
+    "eligible_packages": [
+      "design_package",
+      "supplier_package",
+      "contractor_package",
+      "supervision_package"
+    ]
+  },
+  {
+    "company_id": "designer_001",
+    "company_name": "Harbour Axis Design Ltd.",
+    "company_role": "designer",
+    "profile": "A mid-sized design firm with integrated architecture and engineering teams. Known for delivering compact public facilities with strong BIM governance and owner review discipline.",
+    "strengths": [
+      "Integrated in-house design teams",
+      "Strong BIM governance and model management",
+      "Proven owner review submission track record"
+    ],
+    "weaknesses": [
+      "Higher fee structure compared to competitors",
+      "Current workload may stretch resources for fast-track projects"
+    ],
+    "qualifications": [
+      "architectural design capability",
+      "structural engineering capability",
+      "MEP coordination capability",
+      "BIM/model governance capability",
+      "owner review submission capability",
+      "ordinary subconsultant management capability"
+    ],
+    "past_project_experience": [
+      "Compact urban bus interchange simulation project",
+      "Community service building simulation project with BIM owner gates"
+    ],
+    "capacity": "Medium - can handle one major design package with current staffing",
+    "risk_signals": [
+      "Price premium may reduce competitiveness",
+      "Schedule pressure if scope changes late"
+    ],
+    "eligible_packages": [
+      "design_package"
+    ]
+  },
+  {
+    "company_id": "designer_002",
+    "company_name": "Civic Form Architects Ltd.",
+    "company_role": "designer",
+    "profile": "A design consultancy with a reputation for cost-effective and practical solutions. Emphasizes efficient design processes and strong coordination with owner review requirements.",
+    "strengths": [
+      "Competitive pricing",
+      "Efficient design-to-submission workflow",
+      "Strong MEP coordination capability"
+    ],
+    "weaknesses": [
+      "Smaller in-house structural team may rely on subconsultants for peak loads",
+      "Less emphasis on advanced BIM visualization"
+    ],
+    "qualifications": [
+      "architectural design capability",
+      "structural engineering capability",
+      "MEP coordination capability",
+      "BIM/model governance capability",
+      "owner review submission capability",
+      "ordinary subconsultant management capability"
+    ],
+    "past_project_experience": [
+      "Renovation of a multi-level transport node simulation project",
+      "Public facility upgrade with sustainability targets simulation project"
+    ],
+    "capacity": "High - can allocate dedicated team for the project",
+    "risk_signals": [
+      "Subconsultant management risk if scope expands",
+      "BIM documentation may need additional effort for owner gates"
+    ],
+    "eligible_packages": [
+      "design_package"
+    ]
+  },
+  {
+    "company_id": "designer_003",
+    "company_name": "Nexus Studio Planning Ltd.",
+    "company_role": "designer",
+    "profile": "A boutique design studio specializing in passenger circulation and public transport interchanges. Known for innovative spatial solutions but limited in-house engineering breadth.",
+    "strengths": [
+      "Deep expertise in transport interchange design",
+      "Creative passenger flow solutions",
+      "Strong sustainability focus"
+    ],
+    "weaknesses": [
+      "Limited structural and MEP in-house capability",
+      "Small team may require consortium for full design package"
+    ],
+    "qualifications": [
+      "Architectural design capability",
+      "Passenger circulation planning capability",
+      "Sustainability integration capability",
+      "BIM coordination capability"
+    ],
+    "past_project_experience": [
+      "Compact transport interchange renovation simulation project",
+      "Pedestrian flow optimization simulation project"
+    ],
+    "capacity": "Low - best suited as design lead in a consortium",
+    "risk_signals": [
+      "Dependence on subconsultants for core engineering",
+      "Capacity constraints for fast-track delivery"
+    ],
+    "eligible_packages": [
+      "design_package"
+    ]
+  },
+  {
+    "company_id": "supplier_001",
+    "company_name": "Civic Systems Supply Ltd.",
+    "company_role": "supplier",
+    "profile": "A full-range equipment supplier for public transport facilities, offering integrated product fit and logistics coordination. Known for reliable delivery and after-sales support.",
+    "strengths": [
+      "Broad product catalogue covering MEP and passenger systems",
+      "Strong logistics and delivery coordination",
+      "Comprehensive warranty and spare parts support"
+    ],
+    "weaknesses": [
+      "Premium pricing for specialized items",
+      "Lead times may be longer for custom orders"
+    ],
+    "qualifications": [
+      "product fit capability",
+      "supply coordination capability",
+      "delivery logistics capability",
+      "quality documentation capability",
+      "warranty and spare parts support capability",
+      "after-sales support capability",
+      "contractor interface information capability"
+    ],
+    "past_project_experience": [
+      "Transport interchange equipment supply simulation project",
+      "Public facility fit-out supply simulation project"
+    ],
+    "capacity": "High - can handle full supplier package with dedicated account management",
+    "risk_signals": [
+      "Price volatility for raw materials may affect margins",
+      "Custom order lead times could impact schedule"
+    ],
+    "eligible_packages": [
+      "supplier_package"
+    ]
+  },
+  {
+    "company_id": "supplier_002",
+    "company_name": "Pacific Metro Supply Ltd.",
+    "company_role": "supplier",
+    "profile": "A cost-competitive supplier with a focus on standard product lines and efficient logistics. Offers reliable quality documentation and contractor interface support.",
+    "strengths": [
+      "Competitive pricing on standard items",
+      "Efficient logistics and delivery tracking",
+      "Strong quality documentation processes"
+    ],
+    "weaknesses": [
+      "Limited customization capability",
+      "After-sales support coverage may be regional"
+    ],
+    "qualifications": [
+      "product fit capability",
+      "supply coordination capability",
+      "delivery logistics capability",
+      "quality documentation capability",
+      "warranty and spare parts support capability",
+      "after-sales support capability",
+      "contractor interface information capability"
+    ],
+    "past_project_experience": [
+      "Standard equipment supply for urban facility simulation project",
+      "Logistics coordination for multi-site delivery simulation project"
+    ],
+    "capacity": "Medium - can manage full supplier package with existing inventory",
+    "risk_signals": [
+      "Custom order requests may strain capacity",
+      "Warranty support may require additional coordination"
+    ],
+    "eligible_packages": [
+      "supplier_package"
+    ]
+  },
+  {
+    "company_id": "supplier_003",
+    "company_name": "GreenTech Supply Solutions Ltd.",
+    "company_role": "supplier",
+    "profile": "A niche supplier specializing in sustainable and energy-efficient equipment. Offers premium products with strong environmental credentials but limited product range.",
+    "strengths": [
+      "Expertise in green building products",
+      "Strong sustainability documentation",
+      "Innovative product offerings"
+    ],
+    "weaknesses": [
+      "Limited product scope for conventional items",
+      "Higher price point",
+      "Smaller inventory depth"
+    ],
+    "qualifications": [
+      "Sustainable product fit capability",
+      "Supply coordination capability",
+      "Delivery logistics capability",
+      "Quality documentation capability",
+      "Warranty support capability"
+    ],
+    "past_project_experience": [
+      "Green retrofit supply simulation project",
+      "Energy-efficient equipment delivery simulation project"
+    ],
+    "capacity": "Low - best suited for partial supply or consortium",
+    "risk_signals": [
+      "May not cover all required product categories",
+      "Lead times for niche items could be long"
+    ],
+    "eligible_packages": [
+      "supplier_package"
+    ]
+  },
+  {
+    "company_id": "contractor_001",
+    "company_name": "BuildCore Construction Ltd.",
+    "company_role": "contractor",
+    "profile": "A major contractor with extensive experience in public transport infrastructure. Known for strong safety management and programme control in live-traffic environments.",
+    "strengths": [
+      "Proven track record in transport interchange construction",
+      "Robust safety and quality management systems",
+      "Experienced in live-traffic interface control"
+    ],
+    "weaknesses": [
+      "Higher overhead costs reflected in pricing",
+      "Current workload may limit resource availability for fast start"
+    ],
+    "qualifications": [
+      "construction management capability",
+      "construction safety management capability",
+      "programme control capability",
+      "subcontractor coordination capability",
+      "quality records capability",
+      "live-traffic interface control capability"
+    ],
+    "past_project_experience": [
+      "Urban transport interchange construction simulation project",
+      "Live-traffic renovation simulation project with safety targets"
+    ],
+    "capacity": "Medium - can allocate a dedicated project team",
+    "risk_signals": [
+      "Price premium may reduce competitiveness",
+      "Resource availability if multiple projects overlap"
+    ],
+    "eligible_packages": [
+      "contractor_package"
+    ]
+  },
+  {
+    "company_id": "contractor_002",
+    "company_name": "Precision Build Contractors Ltd.",
+    "company_role": "contractor",
+    "profile": "A mid-tier contractor known for cost-effective delivery and efficient subcontractor coordination. Emphasizes quality records and documentation discipline.",
+    "strengths": [
+      "Competitive pricing",
+      "Efficient subcontractor management",
+      "Strong quality documentation and records"
+    ],
+    "weaknesses": [
+      "Less experience with complex live-traffic interfaces",
+      "BIM documentation learning curve for owner gates"
+    ],
+    "qualifications": [
+      "construction management capability",
+      "construction safety management capability",
+      "programme control capability",
+      "subcontractor coordination capability",
+      "quality records capability",
+      "live-traffic interface control capability"
+    ],
+    "past_project_experience": [
+      "Public facility renovation simulation project",
+      "Building construction with quality target simulation project"
+    ],
+    "capacity": "High - can mobilize quickly for the project",
+    "risk_signals": [
+      "Live-traffic interface may require additional planning",
+      "BIM documentation may need extra effort"
+    ],
+    "eligible_packages": [
+      "contractor_package"
+    ]
+  },
+  {
+    "company_id": "contractor_003",
+    "company_name": "Harbour Civil Works Ltd.",
+    "company_role": "contractor",
+    "profile": "A civil engineering contractor focused on structural and groundwork packages. Limited experience in full building fit-out but strong in foundation and structural works.",
+    "strengths": [
+      "Expertise in structural and civil works",
+      "Strong safety record",
+      "Competitive pricing for civil scope"
+    ],
+    "weaknesses": [
+      "Limited MEP and finishing subcontractor network",
+      "Not suited for full contractor package alone"
+    ],
+    "qualifications": [
+      "Construction management capability",
+      "Construction safety management capability",
+      "Programme control capability",
+      "Subcontractor coordination capability",
+      "Quality records capability"
+    ],
+    "past_project_experience": [
+      "Civil works for transport interchange simulation project",
+      "Foundation and structure simulation project"
+    ],
+    "capacity": "Low - best suited as subcontractor or consortium partner",
+    "risk_signals": [
+      "May need to subcontract significant portions",
+      "Limited experience with live-traffic interface"
+    ],
+    "eligible_packages": [
+      "contractor_package"
+    ]
+  },
+  {
+    "company_id": "supervisor_001",
+    "company_name": "Integrity Site Monitoring Ltd.",
+    "company_role": "supervisor",
+    "profile": "An independent supervision firm with a reputation for thorough quality review and owner escalation processes. Experienced in monitoring public facility projects.",
+    "strengths": [
+      "Strong independent site monitoring capability",
+      "Detailed quality review and reporting",
+      "Proactive owner escalation and interface observation"
+    ],
+    "weaknesses": [
+      "Higher fee structure",
+      "May be perceived as overly strict by contractors"
+    ],
+    "qualifications": [
+      "Independent site monitoring capability",
+      "Quality review and reporting capability",
+      "Owner escalation capability",
+      "Interface observation capability",
+      "Sample handling capability"
+    ],
+    "past_project_experience": [
+      "Public transport interchange supervision simulation project",
+      "Quality monitoring for renovation simulation project"
+    ],
+    "capacity": "Medium - can assign a dedicated supervision team",
+    "risk_signals": [
+      "Potential for contractor friction due to strictness",
+      "Price may be a barrier for budget-conscious owners"
+    ],
+    "eligible_packages": [
+      "supervision_package"
+    ]
+  },
+  {
+    "company_id": "supervisor_002",
+    "company_name": "Pacific Quality Assurance Ltd.",
+    "company_role": "supervisor",
+    "profile": "A cost-effective supervision provider with a focus on documentation discipline and safety expectation tracking. Offers flexible staffing arrangements.",
+    "strengths": [
+      "Competitive pricing",
+      "Strong documentation and reporting",
+      "Flexible team scaling"
+    ],
+    "weaknesses": [
+      "Less experience with complex BIM review gates",
+      "Smaller team may limit coverage during peak periods"
+    ],
+    "qualifications": [
+      "Independent site monitoring capability",
+      "Quality review and reporting capability",
+      "Owner escalation capability",
+      "Interface observation capability",
+      "Sample handling capability"
+    ],
+    "past_project_experience": [
+      "Building construction supervision simulation project",
+      "Quality assurance for public facility simulation project"
+    ],
+    "capacity": "Medium - can scale team as needed",
+    "risk_signals": [
+      "BIM review capability may need development",
+      "Coverage gaps if multiple sites simultaneously"
+    ],
+    "eligible_packages": [
+      "supervision_package"
+    ]
+  },
+  {
+    "company_id": "supervisor_003",
+    "company_name": "GreenCheck Supervision Services Ltd.",
+    "company_role": "supervisor",
+    "profile": "A niche supervision firm specializing in sustainability and environmental compliance monitoring. Strong on green building standards but limited in general construction oversight.",
+    "strengths": [
+      "Expertise in sustainability monitoring",
+      "Strong environmental compliance reporting",
+      "Innovative monitoring techniques"
+    ],
+    "weaknesses": [
+      "Limited experience in conventional construction supervision",
+      "Small team size"
+    ],
+    "qualifications": [
+      "Sustainability monitoring capability",
+      "Environmental compliance review capability",
+      "Quality review capability",
+      "Owner escalation capability"
+    ],
+    "past_project_experience": [
+      "Green building supervision simulation project",
+      "Sustainability compliance monitoring simulation project"
+    ],
+    "capacity": "Low - best suited as specialist subcontractor to a larger supervisor",
+    "risk_signals": [
+      "May not cover all supervision scope",
+      "Capacity constraints for full package"
+    ],
+    "eligible_packages": [
+      "supervision_package"
+    ]
+  }
+]

@@ -1,0 +1,385 @@
+[
+  {
+    "timestamp": "2026-06-10T07:10:27",
+    "event_type": "project_idea_generated",
+    "payload": {
+      "project_name": "User Specified Construction Project"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:10:53",
+    "event_type": "companies_generated",
+    "payload": {
+      "count": 13
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:11:31",
+    "event_type": "company_agent_rosters_generated",
+    "payload": {
+      "company_count": 13
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:11:50",
+    "event_type": "owner_requirements_published",
+    "payload": {
+      "package_count": 4
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "designer_001",
+      "package_id": "design_package",
+      "decision": "bid",
+      "reason": "Harbour Axis Design Ltd. can credibly bid alone as the single accountable designer for the Design Package. Our integrated in-house teams and strong BIM governance align with the owner's 30-60-90% review gates. The gaps in sustainability certification and transport interface layout can be addressed through ordinary subconsultant management, which is within our capability notes. A consortium is not required because we can maintain technical authority and bidder identity while subcontracting specialist scopes. The schedule risk is manageable with a contingency buffer in the schedule view, and our fee premium can be justified by our proven owner review submission track record. Bidding alone preserves our reputation for control and quality, and avoids the complexity of shared accountability."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "designer_002",
+      "package_id": "design_package",
+      "decision": "bid",
+      "reason": "Civic Form Architects can credibly bid alone as the single accountable designer. The structural and BIM gaps are manageable through ordinary subconsultants under our standard management, not a consortium partner. Our past experience with transport node renovation and public facility upgrades demonstrates the compact facility coordination and owner review gate capability required. The fixed-price milestone risk can be addressed through a clear change-order process in our risk response. We will confirm subconsultant fixed-price commitments before finalizing price basis."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "designer_003",
+      "package_id": "design_package",
+      "decision": "bid_with_consortium",
+      "reason": "Nexus Studio cannot credibly bid alone due to lack of in-house structural and MEP engineering capability required for co-signed BIM deliverables at owner review gates. A consortium with a mid-sized engineering firm like Buro Happold will share design liability and technical authority, making the bid credible and protecting our reputation."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "supplier_001",
+      "package_id": "supplier_package",
+      "decision": "bid",
+      "reason": "Civic Systems Supply Ltd. can credibly bid alone as the single accountable supplier. The package scope matches our strengths in product fit, supply coordination, delivery logistics, and warranty support. Installation is the contractor's responsibility, so no consortium is needed. The main risk of raw material price volatility can be managed with a price escalation clause. Our capacity is high, and the opportunity aligns with our strategic direction."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "supplier_002",
+      "package_id": "supplier_package",
+      "decision": "bid",
+      "reason": "Pacific Metro Supply Ltd. can credibly submit alone as the single accountable supplier for this standard equipment supply package. The company's competitive pricing, efficient logistics, and strong quality documentation processes are a good fit. The internal discussion supports a standalone bid, with the only condition being engineering confirmation of product fit, which is a normal pre-bid check. After-sales support risks can be addressed in the bid terms. No consortium is needed."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "supplier_003",
+      "package_id": "supplier_package",
+      "decision": "bid_with_consortium",
+      "reason": "Our sustainable product fit is strong, but our limited product scope and low capacity prevent a credible solo bid. A consortium with a conventional supplier allows us to lead on green documentation and warranty while the partner covers standard items, making the bid viable and protecting our brand."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "contractor_001",
+      "package_id": "contractor_package",
+      "decision": "bid",
+      "reason": "BuildCore Construction has strong capability fit for the contractor package, with proven experience in transport interchanges and live-traffic control. The main risk is resource availability due to current workload, but if a dedicated team can be confirmed, we can submit a competitive solo bid. The fixed-price milestone payments are manageable with tight programme control. We will proceed subject to resource confirmation."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "contractor_002",
+      "package_id": "contractor_package",
+      "decision": "bid",
+      "reason": "Precision Build Contractors Ltd. can credibly bid alone for the Contractor Package. Our strengths in cost-effective delivery, subcontractor coordination, and quality documentation are directly relevant. The live-traffic interface and BIM documentation gaps can be addressed through dedicated hires (BIM coordinator and interface planner) as subcontractors under our management, not requiring a consortium. Our high capacity allows quick mobilization, and the fixed-price structure aligns with our cost control expertise. A joint bid would share margin and risk control unnecessarily."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "contractor_003",
+      "package_id": "contractor_package",
+      "decision": "bid_with_consortium",
+      "reason": "Harbour Civil Works Ltd. has strong structural and civil expertise but lacks MEP coordination and finishing capability essential for this contractor package. Bidding alone would require excessive subcontracting, increasing delivery risk and margin pressure. A consortium with an MEP-capable partner would share responsibility and make our offer credible. However, this decision is contingent on the owner allowing joint bids. If consortium is not permitted, we will withdraw. Our internal discussion confirms this approach, and we have the capacity to lead the structural scope while partnering for MEP."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "supervisor_001",
+      "package_id": "supervision_package",
+      "decision": "bid",
+      "reason": "We meet all supervision package capability needs with proven experience. Our higher fee is offset by thorough quality review and proactive owner escalation, reducing long-term project risks. We can commit a dedicated team and have internal alignment to bid alone."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "supervisor_002",
+      "package_id": "supervision_package",
+      "decision": "bid_with_consortium",
+      "reason": "The Supervision Package requires BIM review capability, which is a documented weakness for Pacific Quality Assurance Ltd. While subcontracting BIM review is possible, the owner may view this as a risk, especially if multiple sites require simultaneous BIM oversight. A joint bid with a BIM-capable partner shares accountability and strengthens credibility, aligning with our strategic interest in this opportunity without overextending our team. This decision balances risk mitigation with opportunity capture."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:12:56",
+    "event_type": "bid_participation_decided",
+    "payload": {
+      "company_id": "supervisor_003",
+      "package_id": "supervision_package",
+      "decision": "bid_with_consortium",
+      "reason": "GreenCheck cannot credibly deliver the full supervision package alone due to limited conventional construction oversight experience and small team size. A joint bid with a generalist supervisor allows us to contribute our sustainability expertise while the partner covers core site monitoring and quality review. This shared accountability reduces risk and improves proposal credibility."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:13:23",
+    "event_type": "consortium_not_formed",
+    "payload": {
+      "company_id": "designer_003",
+      "package_id": "design_package"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:13:45",
+    "event_type": "consortium_not_formed",
+    "payload": {
+      "company_id": "supplier_003",
+      "package_id": "supplier_package"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:14:10",
+    "event_type": "consortium_formed",
+    "payload": {
+      "consortium_id": "consortium_contractor_package_001",
+      "package_id": "contractor_package"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:14:39",
+    "event_type": "consortium_formed",
+    "payload": {
+      "consortium_id": "consortium_supervision_package_001",
+      "package_id": "supervision_package"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:14:53",
+    "event_type": "bid_participation_reconsidered",
+    "payload": {
+      "company_id": "designer_003",
+      "package_id": "design_package",
+      "decision": "bid",
+      "reason": "Nexus Studio can bid alone as design lead using subconsultants for structural and MEP engineering, provided they commit to co-signed deliverables at each review gate. Our BIM coordination and documentation discipline can manage interfaces, and we have a clear plan for subconsultant vetting and contractual flow-downs. This preserves single-point accountability and avoids consortium complexity."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:14:53",
+    "event_type": "bid_participation_reconsidered",
+    "payload": {
+      "company_id": "supplier_003",
+      "package_id": "supplier_package",
+      "decision": "bid",
+      "reason": "We can bid alone as the single accountable supplier by subcontracting standard items while leading on sustainable products, green documentation, warranty, and after-sales. Our green credentials are a distinct advantage, and we can manage coordination risks through tight interface controls and subcontractor commitments to our sustainability standards."
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "design_package",
+      "bidder_id": "designer_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "design_package",
+      "bidder_id": "designer_002"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "design_package",
+      "bidder_id": "designer_003"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "supplier_package",
+      "bidder_id": "supplier_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "supplier_package",
+      "bidder_id": "supplier_002"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "supplier_package",
+      "bidder_id": "supplier_003"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "contractor_package",
+      "bidder_id": "contractor_002"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "contractor_package",
+      "bidder_id": "consortium_contractor_package_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "supervision_package",
+      "bidder_id": "supervisor_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "bid_document_submitted",
+    "payload": {
+      "package_id": "supervision_package",
+      "bidder_id": "consortium_supervision_package_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "opening_completed",
+    "payload": {
+      "package_id": "design_package",
+      "opened_bid_count": 3
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "opening_completed",
+    "payload": {
+      "package_id": "supplier_package",
+      "opened_bid_count": 3
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "opening_completed",
+    "payload": {
+      "package_id": "contractor_package",
+      "opened_bid_count": 2
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:04",
+    "event_type": "opening_completed",
+    "payload": {
+      "package_id": "supervision_package",
+      "opened_bid_count": 2
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:47",
+    "event_type": "evaluation_completed",
+    "payload": {
+      "package_id": "design_package",
+      "recommended_winner": "designer_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:47",
+    "event_type": "evaluation_completed",
+    "payload": {
+      "package_id": "supplier_package",
+      "recommended_winner": "supplier_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:47",
+    "event_type": "evaluation_completed",
+    "payload": {
+      "package_id": "contractor_package",
+      "recommended_winner": "contractor_002"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:16:47",
+    "event_type": "evaluation_completed",
+    "payload": {
+      "package_id": "supervision_package",
+      "recommended_winner": "consortium_supervision_package_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:17:07",
+    "event_type": "award_decision_completed",
+    "payload": {
+      "package_id": "design_package",
+      "selected_bidder_id": "designer_003"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:17:07",
+    "event_type": "award_decision_completed",
+    "payload": {
+      "package_id": "supplier_package",
+      "selected_bidder_id": "supplier_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:17:07",
+    "event_type": "award_decision_completed",
+    "payload": {
+      "package_id": "contractor_package",
+      "selected_bidder_id": "contractor_002"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:17:07",
+    "event_type": "award_decision_completed",
+    "payload": {
+      "package_id": "supervision_package",
+      "selected_bidder_id": "consortium_supervision_package_001"
+    }
+  },
+  {
+    "timestamp": "2026-06-10T07:17:07",
+    "event_type": "project_execution_handoff_written",
+    "payload": {
+      "package_count": 4
+    }
+  }
+]

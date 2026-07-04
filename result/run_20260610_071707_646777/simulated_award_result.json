@@ -1,0 +1,43 @@
+{
+  "project_id": "project_001",
+  "package_awards": [
+    {
+      "package_id": "design_package",
+      "selected_bidder_id": "designer_003",
+      "selected_bidder_name": "Nexus Studio Planning Ltd.",
+      "bidder_type": "company",
+      "decision_reason": "Nexus Studio Planning Ltd. is selected for its lowest price of MOP 700,000 and strong subconsultant commitments from Buro Happold and Arup, with signed commitment letters ensuring accountability. Their interface management plan and shared BIM model support reliable delivery at owner review gates. While in-house staffing and schedule are concerns, these can be addressed through pre-contract clarification focusing on staffing evidence, BIM execution plan, and sustainability certification commitment. Harbour Axis Design Ltd. offers the best capability fit but at a price that is not cost-reasonable for this package, and post-award negotiation is not a reliable path. Civic Form Architects Ltd. lacks subconsultant commitment letters, weakening delivery assurance."
+    },
+    {
+      "package_id": "supplier_package",
+      "selected_bidder_id": "supplier_001",
+      "selected_bidder_name": "Civic Systems Supply Ltd.",
+      "bidder_type": "company",
+      "decision_reason": "Civic Systems Supply Ltd. is selected as the most reliable bidder with a comprehensive product catalogue, realistic price escalation contingency, and dedicated account management. Their bid offers the best balance of capability fit, price credibility, and risk management. Pre-contract clarification will focus on BIM documentation and sustainability certification standards to ensure full alignment with owner requirements."
+    },
+    {
+      "package_id": "contractor_package",
+      "selected_bidder_id": "contractor_002",
+      "selected_bidder_name": "Precision Build Contractors Ltd.",
+      "bidder_type": "company",
+      "decision_reason": "Precision Build Contractors Ltd. is selected for its lower price of MOP 4,100,000 and inclusion of a dedicated BIM coordinator and traffic interface planner, directly addressing key owner requirements. The evaluation recommends this bidder, and the owner team's final alignment supports award subject to pre-contract clarification on BIM gate acceptance and sustainability targets. The consortium bid is significantly higher in cost and lacks BIM-specific roles, making Precision Build the more cost-effective and responsive option."
+    },
+    {
+      "package_id": "supervision_package",
+      "selected_bidder_id": "consortium_supervision_package_001",
+      "selected_bidder_name": "Pacific-GreenCheck Supervision Alliance",
+      "bidder_type": "consortium",
+      "decision_reason": "Pacific-GreenCheck Supervision Alliance is the only bidder that meets the mandatory BIM review gates and sustainability checkpoints, which are essential for owner control. Integrity Site Monitoring Ltd.'s bid is non-compliant with these requirements, as confirmed by the evaluation and owner review. The higher price of MOP 3,185,000 is acceptable given the comprehensive specialist services and risk coverage."
+    }
+  ],
+  "overall_award_summary": "Owner completed independent package-level award decisions.",
+  "selected_companies": [
+    "contractor_002",
+    "designer_003",
+    "supplier_001"
+  ],
+  "selected_consortiums": [
+    "consortium_supervision_package_001"
+  ],
+  "handoff_to_project_execution": "project_execution_log.json"
+}
