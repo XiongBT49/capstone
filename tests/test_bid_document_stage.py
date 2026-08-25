@@ -43,16 +43,11 @@ def test_overlapping_consortium_lead_still_submits_own_bid() -> None:
     assert bidders == ["consortium_design_package_001", "consortium_design_package_002"]
 
 
-def test_bid_document_rejects_mismatched_quotation() -> None:
+def test_bid_document_normalizes_mismatched_quotation_breakdown() -> None:
     state = _state()
-    try:
-        asyncio.run(generate_bid_documents(state, AgentRuntime(BidLLM(quotation=950000, breakdown_amount=1000000), profile="smoke")))
-    except ValueError as exc:
-        assert "quotation_breakdown total" in str(exc)
-        assert "bidder=consortium_design_package_001" in str(exc)
-        assert "package=design_package" in str(exc)
-    else:
-        raise AssertionError("mismatched quotation should fail fast")
+    asyncio.run(generate_bid_documents(state, AgentRuntime(BidLLM(quotation=950000, breakdown_amount=1000000), profile="smoke")))
+    assert state.bid_documents[0].quotation == 950000
+    assert sum(item["amount"] for item in state.bid_documents[0].quotation_breakdown) == 950000
 
 
 def test_bid_document_member_prompt_receives_decided_structure_context() -> None:

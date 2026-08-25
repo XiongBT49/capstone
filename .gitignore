@@ -9,5 +9,16 @@ __pycache__/
 *.py[cod]
 
 result/run_*/
-!result/run_20260610_071707_646777/
-!result/run_20260610_071707_646777/**
+
+validation/*/results/*
+!validation/*/results/.gitkeep
+!validation/benchmark_ge3_compact/results/final_28_20260817/
+!validation/benchmark_ge3_compact/results/final_28_20260817/**
+validation/*/mock_results/*
+data/exports/~$*
+data/exports/*
+scripts/*.log
+New HKU TEMP.pptx
+
+docs/历史与阶段材料/会议记录/
+output/汇报材料/

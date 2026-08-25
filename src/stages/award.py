@@ -8,6 +8,7 @@ from src.models import AwardResult, EvaluationReport, SimulationState
 from src.progress import log as progress_log
 from src.prompt_contracts import AWARD_FIELDS, require_fields
 from src.prompt_loader import load_prompt
+from src.response_recovery import normalize_award
 from src.stage_memory import owner_package_memory
 from src.state_ops import company_by_role, log_event
 
@@ -20,7 +21,19 @@ async def make_award_decisions(state: SimulationState, runtime: AgentRuntime) ->
         _award_task(state, runtime, report, owner, owner_agents, index, len(state.evaluation_report))
         for index, report in enumerate(state.evaluation_report, start=1)
     ]
-    results = await asyncio.gather(*tasks)
+    raw_results = await asyncio.gather(*tasks, return_exceptions=True)
+    results = []
+    for report, result in zip(state.evaluation_report, raw_results):
+        if isinstance(result, Exception):
+            runtime.record_recovery(
+                "award_no_award_fallback",
+                package_id=report.package_id,
+                error=f"{type(result).__name__}: {result}",
+            )
+            result = ([], _no_award(report))
+        elif isinstance(result, BaseException):
+            raise result
+        results.append(result)
     package_awards: list[AwardResult] = []
     for index, (messages, award) in enumerate(results, start=1):
         runtime.import_messages(state, messages)
@@ -62,8 +75,9 @@ async def _award_task(
         load_prompt("owner", "award.md"),
         "AWARD",
         _award_prompt(report, options, local_state.agent_discussion_history),
+        validator=lambda data: _require_award_response(data, options, report.package_id),
+        normalizer=normalize_award,
     )
-    require_fields(data, AWARD_FIELDS, "AWARD")
     selected = data["selected_bidder_id"]
     if selected not in {bid.bidder_id for bid in options}:
         raise ValueError(f"LLM selected unknown bidder_id for {report.package_id}: {selected}")
@@ -91,6 +105,13 @@ async def _award_task(
         local_state.agent_discussion_history,
         AwardResult(report.package_id, bid.bidder_id, bid.bidder_name, bid.bidder_type, data["decision_reason"]),
     )
+
+
+def _require_award_response(data: dict, options: list, package_id: str) -> None:
+    require_fields(data, AWARD_FIELDS, "AWARD")
+    selected = data["selected_bidder_id"]
+    if selected not in {bid.bidder_id for bid in options}:
+        raise ValueError(f"LLM selected unknown bidder_id for {package_id}: {selected}")
 
 
 def _award_discussion_context(report: EvaluationReport, bids: list) -> str:

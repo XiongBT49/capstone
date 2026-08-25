@@ -6,8 +6,9 @@ from src.agent_runtime import AgentRuntime
 from src.discussion_context import public_discussion_line
 from src.models import Company, ParticipationDecision, SimulationState, TenderPackage
 from src.progress import log as progress_log
-from src.prompt_contracts import require_fields
+from src.prompt_contracts import require_management_decision
 from src.prompt_loader import load_prompt
+from src.response_recovery import normalize_management_decision
 from src.state_ops import company_by_id, final_agent, log_event
 
 
@@ -19,7 +20,31 @@ async def run_bid_participation(state: SimulationState, runtime: AgentRuntime) -
         if company.company_role == package.required_company_role
     ]
     progress_log(f"participation: preparing {len(candidates)} company-package decisions")
-    results = await asyncio.gather(*[_participation_task(state, runtime, package, company) for package, company in candidates])
+    raw_results = await asyncio.gather(
+        *[_participation_task(state, runtime, package, company) for package, company in candidates],
+        return_exceptions=True,
+    )
+    results = []
+    for (package, company), result in zip(candidates, raw_results):
+        if isinstance(result, Exception):
+            runtime.record_recovery(
+                "participation_conservative_fallback",
+                company_id=company.company_id,
+                package_id=package.package_id,
+                error=f"{type(result).__name__}: {result}",
+            )
+            result = (
+                [],
+                ParticipationDecision(
+                    company.company_id,
+                    package.package_id,
+                    "no_bid",
+                    "Degraded fallback: the company decision could not be validated.",
+                ),
+            )
+        elif isinstance(result, BaseException):
+            raise result
+        results.append(result)
     for index, (messages, decision) in enumerate(results, start=1):
         runtime.import_messages(state, messages)
         state.participation_decisions.append(decision)
@@ -54,8 +79,9 @@ async def _participation_task(
         load_prompt("company", "management_decision.md"),
         "MANAGEMENT_DECISION",
         _management_prompt(local_state, company, package),
+        validator=require_management_decision,
+        normalizer=normalize_management_decision,
     )
-    require_fields(data, ["thoughts", "decision", "reason", "content"], "MANAGEMENT_DECISION")
     local_runtime.add_message(
         local_state,
         "bid_participation_decision",

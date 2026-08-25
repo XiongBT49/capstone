@@ -8,6 +8,7 @@ from src.models import Company, ParticipationDecision, SimulationState, TenderPa
 from src.progress import log as progress_log
 from src.prompt_contracts import require_management_decision
 from src.prompt_loader import load_prompt
+from src.response_recovery import normalize_management_decision
 from src.stage_memory import company_package_memory
 from src.state_ops import company_by_id, final_agent, log_event, package_by_id
 
@@ -15,7 +16,32 @@ from src.state_ops import company_by_id, final_agent, log_event, package_by_id
 async def reconsider_after_failed_consortiums(state: SimulationState, runtime: AgentRuntime) -> None:
     candidates = _candidates(state)
     progress_log(f"reconsideration: preparing {len(candidates)} failed-consortium decisions")
-    results = await asyncio.gather(*[_task(state, runtime, decision, package, company) for decision, package, company in candidates])
+    raw_results = await asyncio.gather(
+        *[_task(state, runtime, decision, package, company) for decision, package, company in candidates],
+        return_exceptions=True,
+    )
+    results = []
+    for (decision, package, company), result in zip(candidates, raw_results):
+        if isinstance(result, Exception):
+            runtime.record_recovery(
+                "reconsideration_conservative_fallback",
+                company_id=company.company_id,
+                package_id=package.package_id,
+                error=f"{type(result).__name__}: {result}",
+            )
+            result = (
+                [],
+                decision,
+                ParticipationDecision(
+                    company.company_id,
+                    package.package_id,
+                    "no_bid",
+                    "Degraded fallback: reconsideration could not be validated.",
+                ),
+            )
+        elif isinstance(result, BaseException):
+            raise result
+        results.append(result)
     for index, (messages, old_decision, new_decision) in enumerate(results, start=1):
         runtime.import_messages(state, messages)
         old_decision.decision = new_decision.decision
@@ -69,10 +95,9 @@ async def _task(
         load_prompt("company", "reconsider_after_consortium.md"),
         "RECONSIDER_AFTER_CONSORTIUM",
         _prompt(state, local_state, company, package, decision),
+        validator=_require_reconsideration_decision,
+        normalizer=normalize_management_decision,
     )
-    require_management_decision(data)
-    if data["decision"] not in {"bid", "no_bid"}:
-        raise ValueError(f"RECONSIDER_AFTER_CONSORTIUM invalid decision: {data['decision']}")
     local_runtime.add_message(
         local_state,
         "consortium_failure_reconsideration",
@@ -93,6 +118,12 @@ async def _task(
     new_decision = ParticipationDecision(company.company_id, package.package_id, data["decision"], data["reason"])
     progress_log(f"reconsideration {company.company_id}/{package.package_id}: done ({new_decision.decision})")
     return local_state.agent_discussion_history, decision, new_decision
+
+
+def _require_reconsideration_decision(data: dict) -> None:
+    require_management_decision(data)
+    if data["decision"] not in {"bid", "no_bid"}:
+        raise ValueError(f"RECONSIDER_AFTER_CONSORTIUM invalid decision: {data['decision']}")
 
 
 def _reconsideration_context(company: Company, package: TenderPackage) -> str:

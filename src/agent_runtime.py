@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import datetime as dt
 import asyncio
-from typing import Any
+from typing import Any, Callable
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from src.agent_message_contracts import require_agent_message
 from src.discussion_participants import round_participants
 from src.json_contract import with_json_contract
-from src.llm_client import extract_json_object
+from src.llm_client import InvalidJSONResponseError, extract_json_object
 from src.member_context import build_member_context
 from src.message_import import import_discussion_messages
 from src.models import Company, DiscussionMessage, MemberAgent, SimulationState
@@ -17,43 +17,210 @@ from src.prompt_loader import member_prompt
 from src.progress import elapsed, log as progress_log, timer
 from src.llm_throttle import LLMThrottle
 from src.state_ops import final_agent
+from src.run_audit import LLMCallAuditLogger
+from src.response_recovery import normalize_agent_message
 
 
 class AgentRuntime:
-    def __init__(self, llm_client: Any, profile: str = "full"):
+    JSON_PARSE_RETRIES = 1
+    RESPONSE_CONTRACT_RETRIES = 1
+
+    def __init__(
+        self,
+        llm_client: Any,
+        profile: str = "full",
+        audit_logger: LLMCallAuditLogger | None = None,
+    ):
         self.llm = llm_client
         self.profile = profile
         self.message_counter = 0
         self.throttle = LLMThrottle()
+        self.audit_logger = audit_logger
+        self.recovery_events = audit_logger.recovery_events() if audit_logger is not None else []
 
     def ask_json(self, system_prompt: str, marker: str, prompt: str) -> dict[str, Any]:
         return asyncio.run(self.ask_json_async(system_prompt, marker, prompt))
 
     def isolated_clone(self) -> "AgentRuntime":
-        clone = AgentRuntime(self.llm, profile=self.profile)
+        clone = AgentRuntime(self.llm, profile=self.profile, audit_logger=self.audit_logger)
         clone.throttle = self.throttle
+        clone.recovery_events = self.recovery_events
+        clone.message_counter = self.message_counter
         return clone
 
-    async def ask_json_async(self, system_prompt: str, marker: str, prompt: str) -> dict[str, Any]:
+    def record_recovery(self, kind: str, **details: Any) -> dict[str, Any]:
+        if self.audit_logger is not None:
+            event = self.audit_logger.recovery(kind, **details)
+        else:
+            event = {"kind": kind, **details}
+        self.recovery_events.append(event)
+        return event
+
+    def reliability_summary(self) -> dict[str, Any]:
+        counts: dict[str, int] = {}
+        for event in self.recovery_events:
+            kind = str(event.get("kind", "unknown"))
+            counts[kind] = counts.get(kind, 0) + 1
+        return {
+            "status": "degraded" if self.recovery_events else "succeeded",
+            "recovery_count": len(self.recovery_events),
+            "recovery_counts": counts,
+            "recovery_events_file": str(self.audit_logger.recovery_path) if self.audit_logger is not None else None,
+        }
+
+    def restore_message_counter(self, state: SimulationState) -> None:
+        values = []
+        for message in state.agent_discussion_history:
+            try:
+                values.append(int(message.message_id.rsplit("_", 1)[-1]))
+            except (TypeError, ValueError):
+                continue
+        self.message_counter = max(values, default=0)
+
+    async def ask_json_async(
+        self,
+        system_prompt: str,
+        marker: str,
+        prompt: str,
+        validator: Callable[[dict[str, Any]], None] | None = None,
+        normalizer: Callable[[dict[str, Any]], list[str]] | None = None,
+    ) -> dict[str, Any]:
         started = timer()
-        progress_log(f"llm {marker}: queued")
         lc_messages = [
             SystemMessage(content=with_json_contract(system_prompt)),
             HumanMessage(content=f"{marker}\n{prompt}"),
         ]
         messages = [{"role": "system" if i == 0 else "user", "content": str(msg.content)} for i, msg in enumerate(lc_messages)]
+        parse_retries = 0
+        contract_retries = 0
+        attempt_marker = marker
+        attempt_messages = messages
+        while True:
+            try:
+                data, call_id = await self._request_json_once(
+                    attempt_marker,
+                    attempt_messages,
+                    started,
+                    0.2 if attempt_marker == marker else 0.0,
+                )
+            except InvalidJSONResponseError as exc:
+                if parse_retries >= self.JSON_PARSE_RETRIES:
+                    raise
+                parse_retries += 1
+                self.record_recovery(
+                    "json_parse_retry",
+                    marker=marker,
+                    retry=parse_retries,
+                    error=f"{type(exc).__name__}: {exc}",
+                )
+                progress_log(f"llm {marker}: invalid JSON, retrying once with strict JSON instruction")
+                attempt_marker = f"{marker}_JSON_RETRY"
+                attempt_messages = self._json_retry_messages(messages)
+                continue
+            if normalizer is not None:
+                changes = normalizer(data)
+                if changes:
+                    if self.audit_logger is not None:
+                        self.audit_logger.normalized(call_id, marker, changes, data)
+                    self.record_recovery("response_normalized", marker=marker, changes=changes, call_id=call_id)
+            if validator is None:
+                return data
+            try:
+                validator(data)
+            except (KeyError, TypeError, ValueError) as exc:
+                if self.audit_logger is not None:
+                    self.audit_logger.contract_failed(call_id, exc)
+                if contract_retries >= self.RESPONSE_CONTRACT_RETRIES:
+                    raise
+                contract_retries += 1
+                self.record_recovery(
+                    "response_contract_retry",
+                    marker=marker,
+                    retry=contract_retries,
+                    error=f"{type(exc).__name__}: {exc}",
+                    call_id=call_id,
+                )
+                progress_log(f"llm {marker}: response contract failed, retrying once: {exc}")
+                attempt_marker = f"{marker}_SCHEMA_RETRY"
+                attempt_messages = self._schema_retry_messages(messages, exc)
+                continue
+            if self.audit_logger is not None:
+                self.audit_logger.contract_validated(call_id)
+            return data
+
+    async def _request_json_once(
+        self,
+        marker: str,
+        messages: list[dict[str, str]],
+        started: float,
+        temperature: float,
+    ) -> tuple[dict[str, Any], str]:
+        progress_log(f"llm {marker}: queued")
         async with self.throttle.semaphore:
             await self.throttle.wait_turn()
             request_started = timer()
             progress_log(f"llm {marker}: request")
-            if hasattr(self.llm, "achat"):
-                content = await self.llm.achat(messages, temperature=0.2)
-            else:
-                content = await asyncio.to_thread(self.llm.chat, messages, 0.2)
+            call_id = ""
+            audit_started = request_started
+            if self.audit_logger is not None:
+                call_id, audit_started = self.audit_logger.begin(marker, messages, temperature)
+            try:
+                metadata: dict[str, Any] = {}
+                if hasattr(self.llm, "achat_with_metadata"):
+                    response = await self.llm.achat_with_metadata(messages, temperature=temperature)
+                    content = response.content
+                    metadata = response.metadata
+                elif hasattr(self.llm, "achat"):
+                    content = await self.llm.achat(messages, temperature=temperature)
+                else:
+                    content = await asyncio.to_thread(self.llm.chat, messages, temperature)
+                if self.audit_logger is not None:
+                    self.audit_logger.succeeded(call_id, audit_started, content, metadata)
+            except BaseException as exc:
+                if self.audit_logger is not None:
+                    self.audit_logger.failed(call_id, audit_started, exc)
+                raise
         progress_log(f"llm {marker}: response ({elapsed(request_started)} request, {elapsed(started)} total)")
-        data = extract_json_object(content)
+        try:
+            data = extract_json_object(content)
+            if self.audit_logger is not None:
+                self.audit_logger.parsed(call_id, data)
+        except BaseException as exc:
+            if self.audit_logger is not None:
+                self.audit_logger.parse_failed(call_id, exc)
+            raise
         progress_log(f"llm {marker}: parsed ({elapsed(started)} total)")
-        return data
+        return data, call_id
+
+    @staticmethod
+    def _json_retry_messages(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+        return [
+            *messages,
+            {
+                "role": "user",
+                "content": (
+                    "JSON_REPAIR_REQUIRED\n"
+                    "Regenerate the answer to the original request as exactly one valid JSON object. "
+                    "Return JSON only, without Markdown or commentary. Every string value, including "
+                    "Chinese text, must be enclosed in double quotes. Do not omit required fields."
+                ),
+            },
+        ]
+
+    @staticmethod
+    def _schema_retry_messages(messages: list[dict[str, str]], exc: BaseException) -> list[dict[str, str]]:
+        return [
+            *messages,
+            {
+                "role": "user",
+                "content": (
+                    "SCHEMA_REPAIR_REQUIRED\n"
+                    f"The previous JSON failed validation: {exc}\n"
+                    "Regenerate the complete answer to the original request as exactly one valid JSON object. "
+                    "Include every required field and obey all field types and allowed values. Return JSON only."
+                ),
+            },
+        ]
 
     def discuss(
         self,
@@ -90,7 +257,31 @@ class AgentRuntime:
                 f"company={company.company_id}, package={package_id or '-'}, agents={len(inputs)}"
             )
             tasks = [self._ask_member(company, stage, round_type, package_id, context, item) for item in inputs]
-            results = await asyncio.gather(*tasks)
+            raw_results = await asyncio.gather(*tasks, return_exceptions=True)
+            results = []
+            for item, result in zip(inputs, raw_results):
+                if isinstance(result, Exception):
+                    self.record_recovery(
+                        "agent_call_isolated",
+                        stage=stage,
+                        company_id=company.company_id,
+                        package_id=package_id or None,
+                        agent_id=item[0].agent_id,
+                        error=f"{type(result).__name__}: {result}",
+                    )
+                    progress_log(
+                        f"discussion {stage}: isolated agent failure company={company.company_id}, "
+                        f"agent={item[0].agent_id}: {type(result).__name__}: {result}"
+                    )
+                    continue
+                if isinstance(result, BaseException):
+                    raise result
+                results.append(result)
+            if not results:
+                raise RuntimeError(
+                    f"discussion {stage} failed because all {len(inputs)} agent calls failed; "
+                    f"company={company.company_id}; package={package_id or '-'}"
+                )
             for agent, prior_messages, data in results:
                 msg = self.add_message(
                     state,
@@ -127,13 +318,11 @@ class AgentRuntime:
                 member_prompt(company.company_role),
                 "AGENT_MESSAGE",
                 build_member_context(stage, round_type, company, package_id, agent, context, prior_messages, memory_messages),
+                validator=require_agent_message,
+                normalizer=normalize_agent_message,
             )
-        except RuntimeError as exc:
-            raise RuntimeError(self._member_error_context(exc, stage, company, package_id, agent)) from exc
-        try:
-            require_agent_message(data)
-        except (KeyError, TypeError, ValueError) as exc:
-            raise type(exc)(self._member_error_context(exc, stage, company, package_id, agent, sorted(data))) from exc
+        except (RuntimeError, KeyError, TypeError, ValueError) as exc:
+            raise type(exc)(self._member_error_context(exc, stage, company, package_id, agent)) from exc
         progress_log(f"member {stage}: answered {agent.agent_id}, package={package_id or '-'}")
         return agent, prior_messages, data
 

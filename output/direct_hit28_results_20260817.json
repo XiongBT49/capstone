@@ -1,0 +1,702 @@
+{
+  "case_count": 28,
+  "benchmark_case_count": 28,
+  "comparable_packages": 71,
+  "hits": 46,
+  "direct_hit_at_1": 0.647887323943662,
+  "case_any_hit": 25,
+  "case_any_hit_rate": 0.8928571428571429,
+  "by_role": {
+    "designer": {
+      "hits": 17,
+      "total": 21,
+      "rate": 0.8095238095238095
+    },
+    "supplier": {
+      "hits": 0,
+      "total": 2,
+      "rate": 0.0
+    },
+    "contractor": {
+      "hits": 14,
+      "total": 26,
+      "rate": 0.5384615384615384
+    },
+    "supervisor": {
+      "hits": 15,
+      "total": 22,
+      "rate": 0.6818181818181818
+    }
+  },
+  "case_any_hit_details": {
+    "CASE-0001": true,
+    "CASE-0002": true,
+    "CASE-0003": true,
+    "CASE-0004": true,
+    "CASE-0005": true,
+    "CASE-0006": true,
+    "CASE-0007": true,
+    "CASE-0008": true,
+    "CASE-0011": true,
+    "CASE-0014": true,
+    "CASE-0015": true,
+    "CASE-0020": false,
+    "CASE-0026": true,
+    "CASE-0032": true,
+    "CASE-0144": true,
+    "CASE-0145": true,
+    "CASE-0150": true,
+    "CASE-0156": true,
+    "CASE-0160": true,
+    "CASE-0164": true,
+    "CASE-0167": true,
+    "CASE-0170": true,
+    "CASE-0186": true,
+    "CASE-0195": true,
+    "CASE-0196": true,
+    "CASE-0198": true,
+    "CASE-0202": false,
+    "CASE-0279": false
+  },
+  "details": [
+    {
+      "case_id": "CASE-0001",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0724",
+      "selected_bidder_id": "COMP-0525",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0001",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0472;COMP-0473;COMP-0489",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0472;COMP-0473;COMP-0489",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0001",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0453",
+      "selected_bidder_id": "COMP-0453",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0002",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0467;COMP-0477;COMP-0803",
+      "selected_bidder_id": "consortium_supervision_package_001",
+      "selected_member_ids": "COMP-0467;COMP-0803",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0003",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0462",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0160;COMP-0462",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0003",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0466",
+      "selected_bidder_id": "COMP-0184",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0003",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0469;COMP-0512",
+      "selected_bidder_id": "COMP-0469",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0004",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0535",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0267;COMP-0455;COMP-0535",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0004",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0066",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0066;COMP-0463;COMP-0494",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0004",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0453;COMP-0512",
+      "selected_bidder_id": "COMP-0453",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0005",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0461",
+      "selected_bidder_id": "COMP-0467",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0005",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0531",
+      "selected_bidder_id": "COMP-0493",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0005",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0118;COMP-0469;COMP-0475;COMP-0512",
+      "selected_bidder_id": "consortium_supervision_package_001",
+      "selected_member_ids": "COMP-0118;COMP-0469",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0006",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0461",
+      "selected_bidder_id": "COMP-0688",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0006",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0494",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0458;COMP-0459;COMP-0494",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0006",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0483;COMP-0512;COMP-0521",
+      "selected_bidder_id": "COMP-0521",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0007",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0461",
+      "selected_bidder_id": "COMP-0461",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0007",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0232;COMP-0532",
+      "selected_bidder_id": "COMP-0527",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0007",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0475;COMP-0482;COMP-0512",
+      "selected_bidder_id": "COMP-0475",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0008",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0470;COMP-0496;COMP-0497",
+      "selected_bidder_id": "COMP-0496",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0008",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0483",
+      "selected_bidder_id": "COMP-0483",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0011",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0066;COMP-0501",
+      "selected_bidder_id": "COMP-0066",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0011",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0469",
+      "selected_bidder_id": "COMP-0475",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0014",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0461",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0277;COMP-0461;COMP-0502",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0014",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0025",
+      "selected_bidder_id": "COMP-0169",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0014",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0512;COMP-0540",
+      "selected_bidder_id": "COMP-0540",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0015",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0541",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0267;COMP-0461;COMP-0541",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0015",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0071",
+      "selected_bidder_id": "COMP-0494",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0015",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0512;COMP-0522",
+      "selected_bidder_id": "COMP-0522",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0020",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0044",
+      "selected_bidder_id": "COMP-0724",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0020",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0522",
+      "selected_bidder_id": "COMP-0469",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0026",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0750;COMP-0789",
+      "selected_bidder_id": "COMP-0789",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0026",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0756",
+      "selected_bidder_id": "COMP-0756",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0026",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0477;COMP-0520;COMP-0845",
+      "selected_bidder_id": "consortium_supervision_package_001",
+      "selected_member_ids": "COMP-0477;COMP-0845",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0032",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0066;COMP-0199;COMP-0490;COMP-0504;COMP-0507;COMP-0532;COMP-0533;COMP-0717",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0066;COMP-0717",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0032",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0660",
+      "selected_bidder_id": "COMP-0660",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0144",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0308;COMP-0361;COMP-0406",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0361;COMP-0406",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0144",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0186",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0186;COMP-0362",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0144",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0326",
+      "selected_bidder_id": "consortium_supervision_package_001",
+      "selected_member_ids": "COMP-0326;COMP-0475",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0145",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0046",
+      "selected_bidder_id": "COMP-0046",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0145",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0170;COMP-0192;COMP-0373;COMP-0436",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0170;COMP-0373;COMP-0436",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0150",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0049;COMP-0054;COMP-0363",
+      "selected_bidder_id": "COMP-0054",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0150",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0366",
+      "selected_bidder_id": "COMP-0463",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0150",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0410",
+      "selected_bidder_id": "COMP-0410",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0156",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0172;COMP-0221;COMP-0381",
+      "selected_bidder_id": "COMP-0221",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0156",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0162;COMP-0305",
+      "selected_bidder_id": "COMP-0171",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0156",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0263",
+      "selected_bidder_id": "COMP-0263",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0160",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0054",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0054;COMP-0338",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0160",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0087",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0087;COMP-0197;COMP-0490",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0164",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0054",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0054;COMP-0114",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0164",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0370",
+      "selected_bidder_id": "COMP-0190",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0167",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0141",
+      "selected_bidder_id": "COMP-0141",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0167",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0071",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0071;COMP-0491",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0170",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0369",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0369;COMP-0461;COMP-0859",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0170",
+      "package_id": "supplier_package",
+      "role": "supplier",
+      "benchmark_company_ids": "COMP-0383",
+      "selected_bidder_id": "COMP-0050",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0170",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0139",
+      "selected_bidder_id": "COMP-0199",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0186",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0187",
+      "selected_bidder_id": "COMP-0187",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0186",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0108",
+      "selected_bidder_id": "consortium_supervision_package_001",
+      "selected_member_ids": "COMP-0396;COMP-0410",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0195",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0054;COMP-0338;COMP-0361",
+      "selected_bidder_id": "consortium_design_package_001",
+      "selected_member_ids": "COMP-0054;COMP-0361",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0195",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0366",
+      "selected_bidder_id": "COMP-0366",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0195",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0263",
+      "selected_bidder_id": "COMP-0208",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0196",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0054",
+      "selected_bidder_id": "COMP-0054",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0196",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0183;COMP-0185",
+      "selected_bidder_id": "COMP-0466",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0196",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0196",
+      "selected_bidder_id": "COMP-0775",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0198",
+      "package_id": "design_package",
+      "role": "designer",
+      "benchmark_company_ids": "COMP-0054",
+      "selected_bidder_id": "COMP-0054",
+      "selected_member_ids": "",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0198",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0345",
+      "selected_bidder_id": "consortium_contractor_package_001",
+      "selected_member_ids": "COMP-0282;COMP-0345;COMP-0494",
+      "hit_at_1": 1
+    },
+    {
+      "case_id": "CASE-0198",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0410",
+      "selected_bidder_id": "COMP-0264",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0202",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0054;COMP-0081",
+      "selected_bidder_id": "COMP-0181",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0279",
+      "package_id": "supplier_package",
+      "role": "supplier",
+      "benchmark_company_ids": "COMP-0889",
+      "selected_bidder_id": "COMP-0178",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0279",
+      "package_id": "contractor_package",
+      "role": "contractor",
+      "benchmark_company_ids": "COMP-0644;COMP-0653",
+      "selected_bidder_id": "consortium_contractor_package_002",
+      "selected_member_ids": "COMP-0161;COMP-0170",
+      "hit_at_1": 0
+    },
+    {
+      "case_id": "CASE-0279",
+      "package_id": "supervision_package",
+      "role": "supervisor",
+      "benchmark_company_ids": "COMP-0233;COMP-0844",
+      "selected_bidder_id": "COMP-0474",
+      "selected_member_ids": "",
+      "hit_at_1": 0
+    }
+  ]
+}

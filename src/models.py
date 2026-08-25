@@ -189,3 +189,52 @@ class SimulationState:
     simulated_award_result: dict[str, Any] = field(default_factory=dict)
     project_execution_log: dict[str, Any] = field(default_factory=dict)
     tender_process_log: list[dict[str, Any]] = field(default_factory=list)
+    validation_context: dict[str, Any] = field(default_factory=dict)
+
+
+def load_simulation_state(data: dict[str, Any]) -> SimulationState:
+    """Rebuild a SimulationState from a durable workflow checkpoint."""
+    state = SimulationState()
+    state.project_idea = _optional_dataclass(ProjectIdea, data.get("project_idea"))
+    owner = data.get("owner_requirements")
+    if isinstance(owner, dict):
+        owner_data = dict(owner)
+        owner_data["tender_package_plan"] = _dataclass_list(
+            TenderPackage, owner_data.get("tender_package_plan", [])
+        )
+        state.owner_requirements = OwnerRequirements(**owner_data)
+    state.tender_packages = _dataclass_list(TenderPackage, data.get("tender_packages", []))
+    state.companies = _dataclass_list(Company, data.get("companies", []))
+    state.company_agent_rosters = {
+        str(company_id): _dataclass_list(MemberAgent, members)
+        for company_id, members in (data.get("company_agent_rosters") or {}).items()
+    }
+    state.agent_discussion_history = _dataclass_list(
+        DiscussionMessage, data.get("agent_discussion_history", [])
+    )
+    state.participation_decisions = _dataclass_list(
+        ParticipationDecision, data.get("participation_decisions", [])
+    )
+    state.consortiums = _dataclass_list(Consortium, data.get("consortiums", []))
+    state.bid_documents = _dataclass_list(BidDocument, data.get("bid_documents", []))
+    state.opening_record = _dataclass_list(OpeningRecord, data.get("opening_record", []))
+    state.evaluation_report = _dataclass_list(EvaluationReport, data.get("evaluation_report", []))
+    state.simulated_award_result = dict(data.get("simulated_award_result") or {})
+    state.project_execution_log = dict(data.get("project_execution_log") or {})
+    state.tender_process_log = list(data.get("tender_process_log") or [])
+    state.validation_context = dict(data.get("validation_context") or {})
+    return state
+
+
+def _dataclass_list(cls, values: Any) -> list[Any]:
+    if not isinstance(values, list):
+        raise TypeError(f"Checkpoint field for {cls.__name__} must be a list")
+    return [cls(**item) for item in values]
+
+
+def _optional_dataclass(cls, value: Any) -> Any:
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise TypeError(f"Checkpoint field for {cls.__name__} must be an object")
+    return cls(**value)

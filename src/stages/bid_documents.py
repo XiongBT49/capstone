@@ -8,6 +8,7 @@ from src.models import BidDocument, Company, DiscussionMessage, ParticipationDec
 from src.progress import log as progress_log
 from src.prompt_contracts import require_bid_document_shape
 from src.prompt_loader import load_prompt
+from src.response_recovery import normalize_bid_document
 from src.stages.bid_prompt_context import bid_decisions, bid_document_discussion_context, bidder_context, competition_context
 from src.stage_memory import company_package_memory
 from src.state_ops import company_by_id, log_event, package_by_id
@@ -28,7 +29,24 @@ async def generate_bid_documents(state: SimulationState, runtime: AgentRuntime) 
         company = company_by_id(state, decision.company_id)
         candidates.append((decision, package, company))
     progress_log(f"bid_documents: preparing {len(candidates)} bid document tasks")
-    results = await asyncio.gather(*[_bid_task(state, runtime, decision, package, company) for decision, package, company in candidates])
+    raw_results = await asyncio.gather(
+        *[_bid_task(state, runtime, decision, package, company) for decision, package, company in candidates],
+        return_exceptions=True,
+    )
+    results = []
+    for (decision, package, company), result in zip(candidates, raw_results):
+        if isinstance(result, Exception):
+            runtime.record_recovery(
+                "bid_submission_skipped",
+                company_id=company.company_id,
+                package_id=package.package_id,
+                error=f"{type(result).__name__}: {result}",
+            )
+            progress_log(f"bid_document {company.company_id}/{package.package_id}: skipped after failure")
+            continue
+        if isinstance(result, BaseException):
+            raise result
+        results.append(result)
     counters: dict[str, int] = {}
     for index, (messages, bid) in enumerate(results, start=1):
         runtime.import_messages(state, messages)
@@ -72,8 +90,13 @@ async def _bid_task(
         load_prompt("company", "bid_document.md"),
         "BID_DOCUMENT",
         _bid_prompt(state, bidder_id, bidder_name, bidder_type, package.package_id, local_state.agent_discussion_history),
+        validator=_require_bid_response,
+        normalizer=normalize_bid_document,
     )
     try:
+        adjustment = _normalize_quotation_breakdown(data)
+        if adjustment:
+            progress_log(f"bid_document {bidder_id}/{package.package_id}: normalized quotation_breakdown by {adjustment:.2f}")
         require_bid_document_shape(data)
     except (TypeError, ValueError, KeyError) as exc:
         raise type(exc)(f"{exc}; bidder={bidder_id}; package={package.package_id}") from exc
@@ -94,6 +117,47 @@ async def _bid_task(
     )
     progress_log(f"bid_document {bidder_id}/{package.package_id}: done")
     return local_state.agent_discussion_history, bid
+
+
+def _require_bid_response(data: dict) -> None:
+    require_bid_document_shape(data, enforce_quotation_match=False)
+
+
+def _normalize_quotation_breakdown(data: dict) -> float:
+    breakdown = data["quotation_breakdown"]
+    quotation = round(float(data["quotation"]), 2)
+    total = round(sum(float(item["amount"]) for item in breakdown), 2)
+    diff = round(quotation - total, 2)
+    if abs(diff) <= 1:
+        return 0.0
+
+    if total <= 0:
+        breakdown[:] = [
+            {
+                "item": "Submitted total quotation",
+                "amount": quotation,
+                "basis": "System normalization to match the submitted total quotation.",
+            }
+        ]
+        return diff
+
+    largest_index = max(range(len(breakdown)), key=lambda index: abs(float(breakdown[index]["amount"])))
+    adjusted_amount = round(float(breakdown[largest_index]["amount"]) + diff, 2)
+    if adjusted_amount >= 0:
+        breakdown[largest_index]["amount"] = adjusted_amount
+    else:
+        running_total = 0.0
+        scale = quotation / total
+        for item in breakdown[:-1]:
+            amount = round(max(0.0, float(item["amount"]) * scale), 2)
+            item["amount"] = amount
+            running_total = round(running_total + amount, 2)
+        breakdown[-1]["amount"] = round(max(0.0, quotation - running_total), 2)
+
+    residual = round(quotation - sum(float(item["amount"]) for item in breakdown), 2)
+    if residual:
+        breakdown[-1]["amount"] = round(float(breakdown[-1]["amount"]) + residual, 2)
+    return diff
 
 
 def _is_non_lead_consortium_member(state: SimulationState, company_id: str, package_id: str) -> bool:

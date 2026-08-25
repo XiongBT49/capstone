@@ -11,21 +11,34 @@ from src.state_ops import company_by_role
 async def owner_refine_requirements(state: SimulationState, runtime: AgentRuntime, profile: str = "full") -> OwnerRequirements:
     owner = company_by_role(state, "owner")[0]
     agents = state.company_agent_rosters[owner.company_id]
-    await runtime.discuss_async(
-        state,
-        "owner_requirement_refinement",
-        owner,
-        "",
-        agents,
-        [(1, "department_requirements"), (2, "cross_department_revision"), (3, "final_tender_requirements")],
-        _owner_discussion_context(state),
-    )
-    data = await runtime.ask_json_async(
-        load_prompt("owner", "requirements.md"),
-        "OWNER_PACKAGE_BRIEF",
-        _requirements_prompt(state),
-    )
-    require_fields(data, OWNER_REQUIREMENT_FIELDS, "OWNER_PACKAGE_BRIEF")
+    try:
+        await runtime.discuss_async(
+            state,
+            "owner_requirement_refinement",
+            owner,
+            "",
+            agents,
+            [(1, "department_requirements"), (2, "cross_department_revision"), (3, "final_tender_requirements")],
+            _owner_discussion_context(state),
+        )
+    except Exception as exc:
+        runtime.record_recovery(
+            "owner_discussion_skipped",
+            error=f"{type(exc).__name__}: {exc}",
+        )
+    try:
+        data = await runtime.ask_json_async(
+            load_prompt("owner", "requirements.md"),
+            "OWNER_PACKAGE_BRIEF",
+            _requirements_prompt(state),
+            validator=_require_owner_response,
+        )
+    except Exception as exc:
+        runtime.record_recovery(
+            "owner_requirements_standard_fallback",
+            error=f"{type(exc).__name__}: {exc}",
+        )
+        return _fallback_owner_requirements(state)
     package_plan = data["package_plan"]
     if not isinstance(package_plan, list):
         raise TypeError("package_plan must be a list")
@@ -41,6 +54,19 @@ async def owner_refine_requirements(state: SimulationState, runtime: AgentRuntim
         data["risk_priorities"],
         packages,
     )
+
+
+def _require_owner_response(data: dict) -> None:
+    require_fields(data, OWNER_REQUIREMENT_FIELDS, "OWNER_PACKAGE_BRIEF")
+    package_plan = data["package_plan"]
+    if not isinstance(package_plan, list):
+        raise TypeError("package_plan must be a list")
+    if not package_plan:
+        raise ValueError("package_plan must not be empty")
+    for item in package_plan:
+        if not isinstance(item, dict):
+            raise TypeError("package_plan items must be objects")
+        _package(item)
 
 
 def _requirements_prompt(state: SimulationState) -> str:
@@ -121,3 +147,38 @@ def _package_id(raw_id: str, package_type: str, role: str) -> str:
         if key in mapping:
             return mapping[key]
     return text
+
+
+def _fallback_owner_requirements(state: SimulationState) -> OwnerRequirements:
+    packages = [
+        TenderPackage(
+            f"{package_type if package_type != 'supervision' else 'supervision'}_package",
+            package_type,
+            name,
+            f"Standard degraded-simulation scope for {name}.",
+            role,
+            ["Role-appropriate capability", "Available delivery capacity"],
+            ["Technical response", "Price", "Schedule", "Risk response"],
+            "Submit an auditable MOP quotation.",
+            ["Technical fit", "delivery confidence", "price reasonableness"],
+            "No automatic award; owner evaluation remains required.",
+        )
+        for package_type, name, role in [
+            ("design", "Design services", "designer"),
+            ("supplier", "Equipment and material supply", "supplier"),
+            ("contractor", "Main construction", "contractor"),
+            ("supervision", "Independent supervision", "supervisor"),
+        ]
+    ]
+    idea = state.project_idea
+    return OwnerRequirements(
+        idea.project_id,
+        idea.owner_intent,
+        ["Deliver the stated owner intent"],
+        ["Use role-appropriate technical standards"],
+        idea.budget_hint,
+        idea.schedule_hint,
+        ["Auditable owner review", "Safety and quality control"],
+        list(idea.constraints),
+        packages,
+    )

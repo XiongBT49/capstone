@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -25,6 +26,12 @@ REQUIRED_OUTPUTS = {
     "simulated_award_result.json",
     "project_execution_log.json",
     "final_report.md",
+    "case_status.json",
+    "llm_calls.jsonl",
+    "recovery_events.jsonl",
+    "workflow_checkpoint.json",
+    "workflow_checkpoint_events.jsonl",
+    "progress.log",
 }
 
 PROMPT_LEAK_MARKERS = [
@@ -38,17 +45,24 @@ PROMPT_LEAK_MARKERS = [
 ]
 
 
-def test_mock_run_outputs(tmp_path: Path) -> None:
+def _test_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env["CODEDEMO_USE_LOCAL_TEST_CLIENT"] = "1"
+    return env
+
+
+def test_ai_run_outputs(tmp_path: Path) -> None:
     result = subprocess.run(
         [
             sys.executable,
             "main.py",
             "--mode",
-            "mock",
+            "ai",
             "--output-dir",
             str(tmp_path),
         ],
         cwd=Path(__file__).resolve().parents[1],
+        env=_test_env(),
         check=True,
         text=True,
         capture_output=True,
@@ -74,23 +88,29 @@ def test_mock_run_outputs(tmp_path: Path) -> None:
     assert execution["status"] == "not_implemented_in_mvp"
     assert len(execution["package_handoffs"]) == 4
     assert any(row["bidder_type"] == "consortium" for row in bids)
+    status = json.loads((run_dir / "case_status.json").read_text(encoding="utf-8"))
+    audit_events = [json.loads(line) for line in (run_dir / "llm_calls.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert status["status"] == "succeeded"
+    assert any(event["event_type"] == "request_started" for event in audit_events)
+    assert any(event["event_type"] == "request_succeeded" for event in audit_events)
     discussion_text = (run_dir / "agent_discussion_history.json").read_text(encoding="utf-8")
     assert not any(marker in discussion_text.lower() for marker in PROMPT_LEAK_MARKERS)
 
 
-def test_mock_smoke_profile_outputs(tmp_path: Path) -> None:
+def test_ai_smoke_profile_outputs(tmp_path: Path) -> None:
     result = subprocess.run(
         [
             sys.executable,
             "main.py",
             "--mode",
-            "mock",
+            "ai",
             "--profile",
             "smoke",
             "--output-dir",
             str(tmp_path),
         ],
         cwd=Path(__file__).resolve().parents[1],
+        env=_test_env(),
         check=True,
         text=True,
         capture_output=True,
@@ -105,6 +125,7 @@ def test_mock_smoke_profile_outputs(tmp_path: Path) -> None:
     assert len(discussion) > 0
     assert all(item.get("thoughts") for item in discussion)
     assert any(item.get("stage") == "bid_opening" for item in discussion)
+    assert json.loads((run_dir / "case_status.json").read_text(encoding="utf-8"))["status"] == "succeeded"
 
 
 def test_markdown_inside_json_string_is_preserved() -> None:

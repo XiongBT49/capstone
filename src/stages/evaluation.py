@@ -3,10 +3,12 @@ from __future__ import annotations
 import asyncio
 
 from src.agent_runtime import AgentRuntime
+from src.evaluation_contracts import require_owner_evaluation_shape
 from src.discussion_context import public_discussion_line
 from src.models import DiscussionMessage, EvaluationReport, SimulationState, TenderPackage
 from src.progress import log as progress_log
 from src.prompt_loader import load_prompt
+from src.response_recovery import normalize_evaluation
 from src.stage_memory import owner_package_memory
 from src.state_ops import company_by_role, log_event
 
@@ -16,9 +18,32 @@ async def evaluate_bids(state: SimulationState, runtime: AgentRuntime) -> None:
     owner_agents = state.company_agent_rosters[owner.company_id]
     evaluators = [agent.agent_id for agent in owner_agents]
     progress_log(f"evaluation: preparing {len(state.tender_packages)} package evaluation tasks")
-    results = await asyncio.gather(
-        *[_evaluation_task(state, runtime, package, owner, owner_agents, evaluators) for package in state.tender_packages]
+    raw_results = await asyncio.gather(
+        *[_evaluation_task(state, runtime, package, owner, owner_agents, evaluators) for package in state.tender_packages],
+        return_exceptions=True,
     )
+    results = []
+    for package, result in zip(state.tender_packages, raw_results):
+        if isinstance(result, Exception):
+            runtime.record_recovery(
+                "evaluation_no_award_fallback",
+                package_id=package.package_id,
+                error=f"{type(result).__name__}: {result}",
+            )
+            result = (
+                [],
+                EvaluationReport(
+                    package.package_id,
+                    evaluators,
+                    [],
+                    "Degraded fallback: evaluation output could not be validated.",
+                    None,
+                    "No award recommendation was made; manual review or retendering is required.",
+                ),
+            )
+        elif isinstance(result, BaseException):
+            raise result
+        results.append(result)
     for index, (messages, report) in enumerate(results, start=1):
         runtime.import_messages(state, messages)
         state.evaluation_report.append(report)
@@ -64,6 +89,8 @@ async def _evaluation_task(
         load_prompt("owner", "evaluation.md"),
         "EVALUATION",
         _evaluation_prompt(state, package, bids, local_state.agent_discussion_history),
+        validator=lambda data: _require_evaluation_response(data, bids, package.package_id),
+        normalizer=normalize_evaluation,
     )
     recommended = data["recommended_bidder_id"]
     if recommended not in {bid.bidder_id for bid in bids}:
@@ -78,6 +105,13 @@ async def _evaluation_task(
     )
     progress_log(f"evaluation {package.package_id}: done ({recommended})")
     return local_state.agent_discussion_history, report
+
+
+def _require_evaluation_response(data: dict, bids: list, package_id: str) -> None:
+    require_owner_evaluation_shape(data)
+    recommended = data["recommended_bidder_id"]
+    if recommended not in {bid.bidder_id for bid in bids}:
+        raise ValueError(f"LLM recommended unknown bidder_id for {package_id}: {recommended}")
 
 
 def _evaluation_prompt(

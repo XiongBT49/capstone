@@ -4,7 +4,7 @@ from typing import Any
 
 from src.models import Company, ProjectIdea
 from src.progress import log as progress_log
-from src.prompt_contracts import require_company_pool_shape
+from src.prompt_contracts import require_company_pool_shape, require_project_idea_shape
 from src.prompt_loader import load_prompt
 
 
@@ -12,20 +12,21 @@ async def generate_project_idea(llm_runtime: Any, project_prompt: str | None) ->
     if project_prompt:
         return ProjectIdea(
             "project_001",
-            "User Specified Construction Project",
+            "用户指定建筑项目",
             "user_defined",
-            "Macau",
+            "澳门",
             project_prompt,
-            "to be refined by owner agents",
-            "to be refined by owner agents",
-            "to be refined by owner agents",
-            ["requirements to be refined by owner agents"],
+            "由业主方 agent 进一步细化",
+            "由业主方 agent 进一步细化",
+            "由业主方 agent 进一步细化",
+            ["需求由业主方 agent 进一步细化"],
             "user_input",
         )
     data = await llm_runtime.ask_json_async(
         load_prompt("generator", "project_idea.md"),
         "PROJECT_IDEA",
-        "Generate a rough initial owner project idea.",
+        "生成一个中文的业主初步项目想法。",
+        validator=require_project_idea_shape,
     )
     return ProjectIdea(
         "project_001",
@@ -47,8 +48,8 @@ async def generate_companies(llm_runtime: Any, project_idea: ProjectIdea, profil
         load_prompt("company", "pool.md"),
         "COMPANIES",
         _companies_prompt(project_idea),
+        validator=require_company_pool_shape,
     )
-    require_company_pool_shape(data)
     companies = [_company(item) for item in data["companies"]]
     if profile == "smoke":
         return _smoke_companies(companies)

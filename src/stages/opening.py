@@ -41,9 +41,22 @@ async def _run_owner_opening_discussions(state: SimulationState, runtime: AgentR
     owner = company_by_role(state, "owner")[0]
     owner_agents = state.company_agent_rosters[owner.company_id]
     progress_log(f"opening: preparing {len(state.opening_record)} package observation discussions")
-    results = await asyncio.gather(
-        *[_opening_discussion_task(state, runtime, record, owner, owner_agents) for record in state.opening_record]
+    raw_results = await asyncio.gather(
+        *[_opening_discussion_task(state, runtime, record, owner, owner_agents) for record in state.opening_record],
+        return_exceptions=True,
     )
+    results = []
+    for record, result in zip(state.opening_record, raw_results):
+        if isinstance(result, Exception):
+            runtime.record_recovery(
+                "opening_discussion_skipped",
+                package_id=record.package_id,
+                error=f"{type(result).__name__}: {result}",
+            )
+            continue
+        if isinstance(result, BaseException):
+            raise result
+        results.append(result)
     for index, messages in enumerate(results, start=1):
         runtime.import_messages(state, messages)
         progress_log(f"opening: recorded discussion {index}/{len(results)}")

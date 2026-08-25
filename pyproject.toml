@@ -7,6 +7,9 @@ dependencies = [
   "langchain-core",
   "langchain-openai",
   "langgraph",
+  "openpyxl",
+  "python-docx",
+  "python-pptx",
 ]
 
 [dependency-groups]

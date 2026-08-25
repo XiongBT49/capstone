@@ -7,6 +7,7 @@ from src.models import Company, Consortium, ParticipationDecision, SimulationSta
 from src.progress import log as progress_log
 from src.prompt_contracts import CONSORTIUM_FIELDS, require_consortium_shape, require_fields
 from src.prompt_loader import load_prompt
+from src.response_recovery import normalize_consortium
 from src.stage_memory import company_package_memory
 from src.state_ops import company_by_id, log_event, package_by_id
 
@@ -23,35 +24,61 @@ async def form_consortiums(state: SimulationState, runtime: AgentRuntime) -> Non
         progress_log(f"consortium {lead.company_id}/{package.package_id}: start with {len(candidates)} candidate partners")
         for company in [lead, *candidates]:
             progress_log(f"consortium {package.package_id}: discussion with {company.company_id}")
-            await runtime.discuss_async(
-                state,
-                "consortium_formation",
-                company,
-                package.package_id,
-                state.company_agent_rosters[company.company_id],
-                [(1, "consortium_need_statement"), (2, "partner_response"), (3, "consortium_agreement")],
-                f"Companies consider a consortium for {package.package_name}.",
-                company_package_memory(state, company.company_id, package.package_id, {"bid_participation_decision"}),
-            )
+            try:
+                await runtime.discuss_async(
+                    state,
+                    "consortium_formation",
+                    company,
+                    package.package_id,
+                    state.company_agent_rosters[company.company_id],
+                    [(1, "consortium_need_statement"), (2, "partner_response"), (3, "consortium_agreement")],
+                    f"Companies consider a consortium for {package.package_name}.",
+                    company_package_memory(state, company.company_id, package.package_id, {"bid_participation_decision"}),
+                )
+            except Exception as exc:
+                runtime.record_recovery(
+                    "consortium_discussion_skipped",
+                    company_id=company.company_id,
+                    package_id=package.package_id,
+                    error=f"{type(exc).__name__}: {exc}",
+                )
         if candidates:
             progress_log(f"consortium {lead.company_id}/{package.package_id}: inter-company negotiation")
-            await run_inter_company_discussion(
-                state,
-                runtime,
-                "consortium_formation",
-                package.package_id,
-                [lead, *candidates],
-                [(4, "external_role_negotiation"), (5, "external_accountability_confirmation")],
-                _negotiation_context(state, lead, candidates, package),
-                _company_negotiation_contexts(state, [lead, *candidates], package.package_id),
+            try:
+                await run_inter_company_discussion(
+                    state,
+                    runtime,
+                    "consortium_formation",
+                    package.package_id,
+                    [lead, *candidates],
+                    [(4, "external_role_negotiation"), (5, "external_accountability_confirmation")],
+                    _negotiation_context(state, lead, candidates, package),
+                    _company_negotiation_contexts(state, [lead, *candidates], package.package_id),
+                )
+            except Exception as exc:
+                runtime.record_recovery(
+                    "consortium_negotiation_skipped",
+                    company_id=lead.company_id,
+                    package_id=package.package_id,
+                    error=f"{type(exc).__name__}: {exc}",
+                )
+        try:
+            data = await runtime.ask_json_async(
+                load_prompt("company", "consortium.md"),
+                "CONSORTIUM",
+                _consortium_prompt(state, lead, candidates, package.package_id),
+                validator=_require_consortium_response,
+                normalizer=normalize_consortium,
             )
-        data = await runtime.ask_json_async(
-            load_prompt("company", "consortium.md"),
-            "CONSORTIUM",
-            _consortium_prompt(state, lead, candidates, package.package_id),
-        )
-        require_fields(data, CONSORTIUM_FIELDS, "CONSORTIUM")
-        require_consortium_shape(data)
+        except Exception as exc:
+            runtime.record_recovery(
+                "consortium_not_formed_fallback",
+                company_id=lead.company_id,
+                package_id=package.package_id,
+                error=f"{type(exc).__name__}: {exc}",
+            )
+            log_event(state, "consortium_not_formed", {"company_id": lead.company_id, "package_id": package.package_id})
+            continue
         if data["status"] != "formed":
             log_event(state, "consortium_not_formed", {"company_id": lead.company_id, "package_id": package.package_id})
             progress_log(f"consortium {lead.company_id}/{package.package_id}: not formed")
@@ -73,6 +100,11 @@ async def form_consortiums(state: SimulationState, runtime: AgentRuntime) -> Non
         state.consortiums.append(consortium)
         log_event(state, "consortium_formed", {"consortium_id": consortium.consortium_id, "package_id": consortium.package_id})
         progress_log(f"consortium {consortium.consortium_id}: formed with {len(member_ids)} members")
+
+
+def _require_consortium_response(data: dict) -> None:
+    require_fields(data, CONSORTIUM_FIELDS, "CONSORTIUM")
+    require_consortium_shape(data)
 
 
 def _candidate_partners(state: SimulationState, lead_id: str, package_id: str, role: str) -> list[Company]:

@@ -52,6 +52,16 @@ class LLMConfig:
     timeout: int = 60
 
 
+@dataclass
+class LLMResponse:
+    content: str
+    metadata: dict[str, Any]
+
+
+class InvalidJSONResponseError(RuntimeError):
+    """The provider returned content that could not be parsed as a JSON object."""
+
+
 class OpenAICompatibleClient:
     def __init__(self, config: LLMConfig, env_files: list[str] | None = None):
         self.config = config
@@ -71,7 +81,7 @@ class OpenAICompatibleClient:
         if provider == "deepseek":
             api_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
             if not api_key:
-                raise RuntimeError("DEEPSEEK_API_KEY is required unless --mode mock is used.")
+                raise RuntimeError("DEEPSEEK_API_KEY is required for LLM runs. Set it in .env or the shell environment.")
             return cls(
                 LLMConfig(
                     provider="deepseek",
@@ -85,7 +95,7 @@ class OpenAICompatibleClient:
             )
         api_key = os.getenv("OPENAI_API_KEY", "").strip()
         if not api_key:
-            raise RuntimeError("OPENAI_API_KEY is required unless --mode mock is used.")
+            raise RuntimeError("OPENAI_API_KEY is required for LLM runs. Set it in .env or the shell environment.")
         return cls(
             LLMConfig(
                 provider=provider or "openai-compatible",
@@ -99,9 +109,17 @@ class OpenAICompatibleClient:
         )
 
     def chat(self, messages: list[dict[str, str]], temperature: float = 0.2) -> str:
-        return self._chat_sync(messages, temperature)
+        return self.chat_with_metadata(messages, temperature).content
 
     async def achat(self, messages: list[dict[str, str]], temperature: float = 0.2) -> str:
+        return (await self.achat_with_metadata(messages, temperature)).content
+
+    def chat_with_metadata(self, messages: list[dict[str, str]], temperature: float = 0.2) -> LLMResponse:
+        return self._chat_sync(messages, temperature)
+
+    async def achat_with_metadata(
+        self, messages: list[dict[str, str]], temperature: float = 0.2
+    ) -> LLMResponse:
         return await self._chat_async(messages, temperature)
 
     def _invoke_kwargs(self, temperature: float) -> dict[str, Any]:
@@ -123,13 +141,22 @@ class OpenAICompatibleClient:
                 converted.append(HumanMessage(content=message["content"]))
         return converted
 
-    def _chat_sync(self, messages: list[dict[str, str]], temperature: float) -> str:
+    def _chat_sync(self, messages: list[dict[str, str]], temperature: float) -> LLMResponse:
         response = self._chat_model.invoke(self._lc_messages(messages), **self._invoke_kwargs(temperature))
-        return self._message_content(response)
+        return self._response(response)
 
-    async def _chat_async(self, messages: list[dict[str, str]], temperature: float) -> str:
+    async def _chat_async(self, messages: list[dict[str, str]], temperature: float) -> LLMResponse:
         response = await self._chat_model.ainvoke(self._lc_messages(messages), **self._invoke_kwargs(temperature))
-        return self._message_content(response)
+        return self._response(response)
+
+    @classmethod
+    def _response(cls, response: Any) -> LLMResponse:
+        metadata = {
+            "id": getattr(response, "id", None),
+            "response_metadata": getattr(response, "response_metadata", {}) or {},
+            "usage_metadata": getattr(response, "usage_metadata", {}) or {},
+        }
+        return LLMResponse(cls._message_content(response), metadata)
 
     @staticmethod
     def _message_content(response: Any) -> str:
@@ -153,11 +180,11 @@ def extract_json_object(text: str) -> dict[str, Any]:
         start = clean.find("{")
         end = clean.rfind("}")
         if start == -1 or end == -1 or end <= start:
-            raise RuntimeError(_json_error_message(first_error, clean)) from first_error
+            raise InvalidJSONResponseError(_json_error_message(first_error, clean)) from first_error
         try:
             return json.loads(clean[start : end + 1])
         except json.JSONDecodeError as second_error:
-            raise RuntimeError(_json_error_message(second_error, clean)) from second_error
+            raise InvalidJSONResponseError(_json_error_message(second_error, clean)) from second_error
 
 
 def _json_error_message(error: json.JSONDecodeError, text: str) -> str:

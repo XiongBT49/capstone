@@ -9,15 +9,15 @@ def test_final_report_includes_package_level_traceability() -> None:
     state = _state()
     text = render_final_report(state)
 
-    assert "## Package Details" in text
-    assert "- Submitted bids: 1" in text
-    assert "- Discussion messages: 1" in text
-    assert "- Evaluation recommendation: contractor_001" in text
-    assert "- contractor_001: Urban Link" in text
-    assert "quotation=MOP 100" in text
-    assert "- contractor_001: bid, submitted bid." in text
-    assert "- contractor_002: no_bid, did not submit bid." in text
-    assert "Evaluation summary: Urban Link fits best." in text
+    assert "## 招标包详情" in text
+    assert "- 已提交投标数：1" in text
+    assert "- 讨论记录数：1" in text
+    assert "- 评标推荐：contractor_001" in text
+    assert "- contractor_001：Urban Link" in text
+    assert "报价=MOP 100" in text
+    assert "- contractor_001：bid，已提交投标。原因：can deliver" in text
+    assert "- contractor_002：no_bid，未提交投标。原因：capacity conflict" in text
+    assert "评标摘要：Urban Link fits best." in text
 
 
 def _state() -> SimulationState:

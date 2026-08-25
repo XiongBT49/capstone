@@ -8,6 +8,7 @@ from src.discussion_context import recent_discussion_context
 from src.models import Company, DiscussionMessage, MemberAgent, SimulationState
 from src.prompt_loader import member_prompt
 from src.progress import log as progress_log
+from src.response_recovery import normalize_agent_message
 from src.state_ops import final_agent
 
 
@@ -33,7 +34,30 @@ async def run_inter_company_discussion(
             _ask_speaker(runtime, stage, round_type, package_id, _context_for(context, company_contexts, item[0]), previous[-8:], item)
             for item in speakers
         ]
-        results = await asyncio.gather(*tasks)
+        raw_results = await asyncio.gather(*tasks, return_exceptions=True)
+        results = []
+        for (company, agent), result in zip(speakers, raw_results):
+            if isinstance(result, Exception):
+                runtime.record_recovery(
+                    "speaker_call_isolated",
+                    stage=stage,
+                    company_id=company.company_id,
+                    package_id=package_id,
+                    agent_id=agent.agent_id,
+                    error=f"{type(result).__name__}: {result}",
+                )
+                progress_log(
+                    f"group discussion {stage}: isolated speaker failure company={company.company_id}, "
+                    f"agent={agent.agent_id}: {type(result).__name__}: {result}"
+                )
+                continue
+            if isinstance(result, BaseException):
+                raise result
+            results.append(result)
+        if not results:
+            raise RuntimeError(
+                f"group discussion {stage} failed because all {len(speakers)} speaker calls failed; package={package_id}"
+            )
         for company, agent, prior_messages, data in results:
             previous.append(
                 runtime.add_message(
@@ -67,8 +91,13 @@ async def _ask_speaker(
 ) -> tuple[Company, MemberAgent, list[DiscussionMessage], dict]:
     company, agent = item
     prompt = _speaker_prompt(stage, round_type, company, package_id, agent, context, previous)
-    data = await runtime.ask_json_async(member_prompt(company.company_role, "external"), "AGENT_MESSAGE", prompt)
-    require_agent_message(data)
+    data = await runtime.ask_json_async(
+        member_prompt(company.company_role, "external"),
+        "AGENT_MESSAGE",
+        prompt,
+        validator=require_agent_message,
+        normalizer=normalize_agent_message,
+    )
     return company, agent, previous, data
 
 

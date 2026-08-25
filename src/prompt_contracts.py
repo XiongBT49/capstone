@@ -13,6 +13,18 @@ BID_DOCUMENT_FIELDS = [
 ]
 
 
+PROJECT_IDEA_FIELDS = [
+    "project_name",
+    "project_type",
+    "location",
+    "owner_intent",
+    "scale_hint",
+    "budget_hint",
+    "schedule_hint",
+    "constraints",
+]
+
+
 OWNER_REQUIREMENT_FIELDS = [
     "project_scope",
     "functional_needs",
@@ -88,6 +100,12 @@ def require_fields(data: dict, fields: list[str], label: str) -> None:
         raise KeyError(f"{label} missing fields: {missing}")
 
 
+def require_project_idea_shape(data: dict) -> None:
+    require_fields(data, PROJECT_IDEA_FIELDS, "PROJECT_IDEA")
+    if not isinstance(data["constraints"], list):
+        raise TypeError("PROJECT_IDEA constraints must be a list")
+
+
 def require_exact_fields(data: dict, fields: list[str], label: str) -> None:
     require_fields(data, fields, label)
     extra = sorted(set(data) - set(fields))
@@ -118,6 +136,9 @@ def require_management_decision(data: dict) -> None:
 
 
 def require_consortium_shape(data: dict) -> None:
+    status = data["status"]
+    if status not in {"formed", "not_formed"}:
+        raise ValueError(f"CONSORTIUM unsupported status: {status}")
     if not isinstance(data["member_company_ids"], list):
         raise TypeError("CONSORTIUM member_company_ids must be a list")
     if not all(isinstance(item, str) for item in data["member_company_ids"]):
@@ -126,9 +147,20 @@ def require_consortium_shape(data: dict) -> None:
         raise TypeError("CONSORTIUM role_split must be an object")
     if not all(isinstance(key, str) for key in data["role_split"]):
         raise TypeError("CONSORTIUM role_split keys must be company_id strings")
+    if not all(isinstance(value, str) and value.strip() for value in data["role_split"].values()):
+        raise TypeError("CONSORTIUM role_split values must be non-empty role strings")
     unknown_role_keys = set(data["role_split"]) - set(data["member_company_ids"])
     if unknown_role_keys:
         raise ValueError(f"CONSORTIUM role_split keys are not member ids: {sorted(unknown_role_keys)}")
+    if status == "formed":
+        member_ids = data["member_company_ids"]
+        if len(set(member_ids)) < 2:
+            raise ValueError("CONSORTIUM formed status needs at least two different member ids")
+        missing_roles = set(member_ids) - set(data["role_split"])
+        if missing_roles:
+            raise ValueError(f"CONSORTIUM role_split is missing member ids: {sorted(missing_roles)}")
+    elif data["member_company_ids"] or data["role_split"] or data["consortium_name"]:
+        raise ValueError("CONSORTIUM not_formed status needs empty consortium_name, member_company_ids, and role_split")
 
 
 def require_roster_shape(data: dict) -> None:
